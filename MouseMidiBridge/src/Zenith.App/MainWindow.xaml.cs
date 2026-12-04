@@ -47,6 +47,21 @@ public partial class MainWindow : Window
         Close();
     }
 
+    private void HelpButton_Click(object sender, RoutedEventArgs e)
+    {
+        MessageBox.Show(
+            "ZENITH Mouse-to-MIDI Bridge — Setup Guide\n\n" +
+            "1. Connect the jog-wheel mice and let Windows detect them.\n" +
+            "2. Open the Jogs page and assign each physical mouse to its jog.\n" +
+            "3. Calibrate each jog using the requested rotation/count procedure.\n" +
+            "4. Open the Output page and select a MIDI output (for example, a loopMIDI port).\n" +
+            "5. Configure the matching MIDI mappings in your DJ software.\n\n" +
+            "Tip: Keep this app running while using the controller. Use the profile controls to save your setup.",
+            "ZENITH Setup Guide",
+            MessageBoxButton.OK,
+            MessageBoxImage.Information);
+    }
+
     private void UpdateMaximizeGlyph()
     {
         // The title bar glyph is static; window state is handled by WindowChrome.
