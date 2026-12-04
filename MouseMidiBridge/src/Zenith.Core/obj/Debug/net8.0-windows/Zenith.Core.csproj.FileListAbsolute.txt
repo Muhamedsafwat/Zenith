@@ -1,0 +1,11 @@
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\bin\Debug\net8.0-windows\Zenith.Core.deps.json
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\bin\Debug\net8.0-windows\Zenith.Core.dll
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\bin\Debug\net8.0-windows\Zenith.Core.pdb
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\obj\Debug\net8.0-windows\Zenith.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\obj\Debug\net8.0-windows\Zenith.Core.AssemblyInfoInputs.cache
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\obj\Debug\net8.0-windows\Zenith.Core.AssemblyInfo.cs
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\obj\Debug\net8.0-windows\Zenith.Core.csproj.CoreCompileInputs.cache
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\obj\Debug\net8.0-windows\Zenith.Core.dll
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\obj\Debug\net8.0-windows\refint\Zenith.Core.dll
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\obj\Debug\net8.0-windows\Zenith.Core.pdb
+C:\Users\SZ\Desktop\ZenithMouseMidiBridge\src\Zenith.Core\obj\Debug\net8.0-windows\ref\Zenith.Core.dll

@@ -1,0 +1,203 @@
+<UserControl x:Class="Zenith.App.Views.JogConfigView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Zenith.App.ViewModels">
+
+    <UserControl.Resources>
+        <Style x:Key="SettingRowLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <DataTemplate x:Key="JogConfigCardTemplate" DataType="{x:Type vm:JogWheelViewModel}">
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="38" Height="38" CornerRadius="9">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="#123A35" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsLeft}" Value="False">
+                                            <Setter Property="Background" Value="#3A1830" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock Text="{Binding DeckLetter}" FontSize="17" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsLeft}" Value="False">
+                                                <Setter Property="Foreground" Value="{StaticResource PinkBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding NameOrFallback}" FontSize="15" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding DeckSlotText}" Style="{StaticResource CardLabel}" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="2" Content="Enabled" IsChecked="{Binding Profile.Enabled, Mode=TwoWay}" VerticalAlignment="Center" />
+                    </Grid>
+
+                    <TextBlock Text="IDENTITY" Style="{StaticResource CardLabel}" Margin="0,0,0,8" />
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Display name" Style="{StaticResource SettingRowLabel}" />
+                        <TextBox Grid.Column="1" Text="{Binding Profile.Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                    </Grid>
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Deck name" Style="{StaticResource SettingRowLabel}" />
+                        <TextBox Grid.Column="1" Text="{Binding Profile.DeckName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                    </Grid>
+
+                    <Border Style="{StaticResource Divider}" Margin="0,0,0,14" />
+
+                    <TextBlock Text="ROTATION" Style="{StaticResource CardLabel}" Margin="0,0,0,8" />
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Axis" Style="{StaticResource SettingRowLabel}" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Owner.Axes}" DisplayMemberPath="Label"
+                                  SelectedValuePath="Value" SelectedValue="{Binding Profile.Axis, Mode=TwoWay}" />
+                    </Grid>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Direction" Style="{StaticResource SettingRowLabel}" />
+                        <CheckBox Grid.Column="1" Content="Invert rotation direction" IsChecked="{Binding Profile.InvertDirection, Mode=TwoWay}" />
+                    </Grid>
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Calibration" Style="{StaticResource SettingRowLabel}" />
+                        <TextBlock Grid.Column="1" Text="{Binding CalibrationStatusText}" Style="{StaticResource SmallMuted}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    </Grid>
+
+                    <Border Style="{StaticResource Divider}" Margin="0,12,0,14" />
+
+                    <TextBlock Text="RESPONSE" Style="{StaticResource CardLabel}" Margin="0,0,0,10" />
+
+                    <Grid Margin="0,0,0,4">
+                        <TextBlock Text="Sensitivity" Style="{StaticResource SettingRowLabel}" />
+                        <TextBlock Text="{Binding Profile.Sensitivity, StringFormat={}{0:F2} x}" HorizontalAlignment="Right" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                    </Grid>
+                    <Slider Value="{Binding Profile.Sensitivity, Mode=TwoWay}" Minimum="0.05" Maximum="10" SmallChange="0.05" LargeChange="0.5" Margin="0,0,0,12" />
+
+                    <Grid Margin="0,0,0,4">
+                        <TextBlock Text="Output gain" Style="{StaticResource SettingRowLabel}" />
+                        <TextBlock Text="{Binding Profile.OutputGain, StringFormat={}{0:F2} x}" HorizontalAlignment="Right" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                    </Grid>
+                    <Slider Value="{Binding Profile.OutputGain, Mode=TwoWay}" Minimum="0.05" Maximum="10" SmallChange="0.05" LargeChange="0.5" Margin="0,0,0,12" />
+
+                    <Grid Margin="0,0,0,4">
+                        <TextBlock Text="Dead zone" Style="{StaticResource SettingRowLabel}" />
+                        <TextBlock Text="{Binding Profile.DeadZoneCounts, StringFormat={}{0:N0} counts}" HorizontalAlignment="Right" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                    </Grid>
+                    <Slider Value="{Binding Profile.DeadZoneCounts, Mode=TwoWay}" Minimum="0" Maximum="100" SmallChange="1" LargeChange="10" TickFrequency="1" Margin="0,0,0,12" />
+
+                    <Grid Margin="0,0,0,4">
+                        <TextBlock Text="Smoothing" Style="{StaticResource SettingRowLabel}" />
+                        <TextBlock Text="{Binding Profile.Smoothing, StringFormat={}{0:P0}}" HorizontalAlignment="Right" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                    </Grid>
+                    <Slider Value="{Binding Profile.Smoothing, Mode=TwoWay}" Minimum="0" Maximum="0.95" SmallChange="0.01" LargeChange="0.1" Margin="0,0,0,12" />
+
+                    <Grid Margin="0,0,0,4">
+                        <TextBlock Text="Acceleration" Style="{StaticResource SettingRowLabel}" />
+                        <TextBlock Text="{Binding Profile.Acceleration, StringFormat={}{0:F2}}" HorizontalAlignment="Right" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                    </Grid>
+                    <Slider Value="{Binding Profile.Acceleration, Mode=TwoWay}" Minimum="0" Maximum="5" SmallChange="0.05" LargeChange="0.5" Margin="0,0,0,12" />
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Curve" Style="{StaticResource SettingRowLabel}" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Owner.ResponseCurves}" DisplayMemberPath="Label"
+                                  SelectedValuePath="Value" SelectedValue="{Binding Profile.ResponseCurve, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid Margin="0,0,0,4">
+                        <TextBlock Text="Output rate cap" Style="{StaticResource SettingRowLabel}" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock Text="{Binding Profile.MaxOutputRateHz, StringFormat={}{0:N0} Hz}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                            <TextBlock Text=" · 0 = unlimited" FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                        </StackPanel>
+                    </Grid>
+                    <Slider Value="{Binding Profile.MaxOutputRateHz, Mode=TwoWay}" Minimum="0" Maximum="500" SmallChange="5" LargeChange="25" TickFrequency="5" Margin="0,0,0,4" />
+                    <TextBlock Style="{StaticResource SmallMuted}" TextWrapping="Wrap"
+                               Text="Rate limiting never drops movement: pending deltas are carried into the next message." />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="DECK BEHAVIOUR" Style="{StaticResource CardLabel}" Foreground="{StaticResource AccentBrush}" Margin="0,0,0,8" />
+                    <TextBlock Text="Jog Configuration" Style="{StaticResource PageTitle}" />
+                    <TextBlock Style="{StaticResource PageSubtitle}"
+                               Text="Shape how raw counts become rotation. Changes apply live; save when you are happy with the response." />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <Button Style="{StaticResource GhostButton}" Command="{Binding ResetLeftCommand}" Margin="0,0,6,0" Padding="12,9">Reset A</Button>
+                    <Button Style="{StaticResource GhostButton}" Command="{Binding ResetRightCommand}" Margin="0,0,10,0" Padding="12,9">Reset B</Button>
+                    <Button Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" Padding="16,9">Save profiles</Button>
+                </StackPanel>
+            </Grid>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ContentControl Grid.Column="0" Content="{Binding Left}" ContentTemplate="{StaticResource JogConfigCardTemplate}" />
+                <ContentControl Grid.Column="2" Content="{Binding Right}" ContentTemplate="{StaticResource JogConfigCardTemplate}" />
+            </Grid>
+
+            <Border Style="{StaticResource CardSoft}" Padding="15" Margin="0,18,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="17"
+                               Foreground="{StaticResource TextMutedBrush}" Margin="0,1,12,0" VerticalAlignment="Top" />
+                    <TextBlock Grid.Column="1" Style="{StaticResource SmallMuted}" TextWrapping="Wrap"
+                               Text="Sensitivity and output gain multiply the calibrated rotation. Start with 1.00 / 1.00, keep smoothing and acceleration at zero for the most direct feel, and raise them only if VirtualDJ overshoots or feels nervous. The output rate cap is an upper bound, not a timer: fast movement is queued and delivered." />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

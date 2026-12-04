@@ -1,0 +1,288 @@
+﻿<Window x:Class="Zenith.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:vm="clr-namespace:Zenith.App.ViewModels"
+        xmlns:views="clr-namespace:Zenith.App.Views"
+        Title="ZENITH Mouse-to-MIDI Bridge"
+        Width="1500" Height="920"
+        MinWidth="1120" MinHeight="640"
+        WindowStyle="None"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{StaticResource BackgroundBrush}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="56"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            CornerRadius="0"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:JogsViewModel}">
+            <views:JogsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OutputViewModel}">
+            <views:OutputView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Custom title bar -->
+        <Border Grid.Row="0" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderSoftBrush}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="20,0,0,0" VerticalAlignment="Center">
+                    <Border Width="28" Height="28" CornerRadius="8" Background="{StaticResource AccentBrush}" VerticalAlignment="Center">
+                        <TextBlock Text="Z" FontSize="16" FontWeight="Black" Foreground="#03110E"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="ZENITH" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
+                        <TextBlock Text="MOUSE-TO-MIDI BRIDGE" FontSize="8" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border Style="{StaticResource Badge}" Margin="4,0" Background="#0B1A18" BorderBrush="#1A3E37">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" VerticalAlignment="Center" Margin="0,0,6,0">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource AccentBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsMonitoring}" Value="False">
+                                                <Setter Property="Fill" Value="{StaticResource WarningBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock FontSize="9" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="OUTPUT LIVE" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsMonitoring}" Value="False">
+                                                <Setter Property="Text" Value="OUTPUT PAUSED" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Badge}" Margin="4,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="RAW INPUT" FontSize="9" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,6,0" />
+                            <TextBlock Text="{Binding RawInputHealthText}" FontSize="9" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Badge}" Margin="4,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="DEVICES" FontSize="9" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,6,0" />
+                            <TextBlock Text="{Binding Devices.Count}" FontSize="9" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button Style="{StaticResource TitleBarButton}" Command="{Binding ToggleMonitoringCommand}" ToolTip="Pause or resume MIDI output">
+                        <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="14">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="&#xE769;" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsMonitoring}" Value="False">
+                                            <Setter Property="Text" Value="&#xE768;" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Button>
+                    <Button Style="{StaticResource TitleBarButton}" Command="{Binding SaveProfilesCommand}" ToolTip="Save profiles">
+                        <TextBlock Text="&#xE74E;" FontFamily="Segoe MDL2 Assets" FontSize="14" />
+                    </Button>
+                    <Button Style="{StaticResource TitleBarButton}" Click="HelpButton_Click" ToolTip="Setup guide">
+                        <TextBlock Text="&#xE897;" FontFamily="Segoe MDL2 Assets" FontSize="14" />
+                    </Button>
+                    <Button Style="{StaticResource TitleBarButton}" Click="MinimizeButton_Click" ToolTip="Minimize">
+                        <TextBlock Text="&#xE921;" FontFamily="Segoe MDL2 Assets" FontSize="12" />
+                    </Button>
+                    <Button Style="{StaticResource TitleBarButton}" Click="MaximizeButton_Click" ToolTip="Maximize">
+                        <TextBlock Text="&#xE922;" FontFamily="Segoe MDL2 Assets" FontSize="12" />
+                    </Button>
+                    <Button Style="{StaticResource CloseTitleBarButton}" Click="CloseButton_Click" ToolTip="Close">
+                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="12" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Shell -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="238" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Border Grid.Column="0" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderSoftBrush}" BorderThickness="0,0,1,0">
+                <Grid Margin="14,20,14,16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="WORKSPACE" Style="{StaticResource CardLabel}" Margin="10,0,0,10" />
+
+                    <ItemsControl Grid.Row="1" ItemsSource="{Binding NavigationItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource NavButton}"
+                                        Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                                        CommandParameter="{Binding Key}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Glyph}"
+                                                   FontFamily="Segoe MDL2 Assets"
+                                                   FontSize="15"
+                                                   Width="23"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"
+                                                   TextOptions.TextFormattingMode="Ideal" />
+                                        <TextBlock Text="{Binding Label}"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+                                        <Border Width="6" Height="6" CornerRadius="3" Margin="8,0,0,0" VerticalAlignment="Center"
+                                                Background="{StaticResource AccentBrush}">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                        </Border>
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <StackPanel Grid.Row="3">
+                        <Border Style="{StaticResource CardSoft}" Padding="12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="SYSTEM STATUS" Style="{StaticResource CardLabel}" Margin="0,0,0,9" />
+
+                                <Grid Margin="0,0,0,7">
+                                    <TextBlock Text="Raw Input" Style="{StaticResource SmallMuted}" />
+                                    <TextBlock Text="{Binding RawInputHealthText}" HorizontalAlignment="Right" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                                </Grid>
+                                <Grid Margin="0,0,0,7">
+                                    <TextBlock Text="MIDI ports" Style="{StaticResource SmallMuted}" />
+                                    <TextBlock Text="{Binding MidiPortSummary}" HorizontalAlignment="Right" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" />
+                                </Grid>
+                                <Grid Margin="0,0,0,7">
+                                    <TextBlock Text="Assignments" Style="{StaticResource SmallMuted}" />
+                                    <TextBlock Text="{Binding AssignedCountText}" HorizontalAlignment="Right" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" />
+                                </Grid>
+                                <Grid>
+                                    <TextBlock Text="Active outputs" Style="{StaticResource SmallMuted}" />
+                                    <TextBlock Text="{Binding ActiveMidiPortsText}" HorizontalAlignment="Right" FontSize="10" Foreground="{StaticResource TextSecondaryBrush}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Style="{StaticResource GhostButton}" Click="HelpButton_Click" Margin="0,0,0,7" HorizontalContentAlignment="Left">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE897;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,8,0" Foreground="{StaticResource TextSecondaryBrush}" />
+                                <TextBlock Text="Setup guide" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource GhostButton}" Command="{Binding OpenProfileFolderCommand}" Margin="0,0,0,7" HorizontalContentAlignment="Left">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE838;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,8,0" Foreground="{StaticResource TextSecondaryBrush}" />
+                                <TextBlock Text="Profile folder" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Text="{Binding AppVersion, StringFormat=v{0} · Phase 1}"
+                                   Style="{StaticResource SmallMuted}"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Margin="0,4,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main content -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="28,18,28,0">
+                    <Border Style="{StaticResource WarningBanner}" Margin="0,0,0,8"
+                            Visibility="{Binding AssignmentWarning, Converter={StaticResource StringVisible}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       Foreground="{StaticResource WarningBrush}" Margin="0,0,10,0" VerticalAlignment="Top" />
+                            <TextBlock Grid.Column="1" Text="{Binding AssignmentWarning}" TextWrapping="Wrap"
+                                       FontSize="11.5" Foreground="#F7D9A4" />
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource ErrorBanner}" Margin="0,0,0,8"
+                            Visibility="{Binding LastError, Converter={StaticResource StringVisible}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                       Foreground="{StaticResource DangerBrush}" Margin="0,0,10,0" VerticalAlignment="Top" />
+                            <TextBlock Grid.Column="1" Text="{Binding LastError}" TextWrapping="Wrap"
+                                       FontSize="11.5" Foreground="#FFC2CC" />
+                            <Button Grid.Column="2" Style="{StaticResource SmallButton}" Command="{Binding ClearErrorCommand}" Margin="12,0,0,0">
+                                <TextBlock Text="DISMISS" FontSize="9" FontWeight="Bold" />
+                            </Button>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <ContentControl Grid.Row="1" Content="{Binding CurrentPage}" Margin="28,14,28,24" />
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
