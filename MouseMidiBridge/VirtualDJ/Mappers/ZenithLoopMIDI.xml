@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mapper device="ZENITH_LOOPMIDI" author="ZENITH" version="800">
-    <map value="JOG_L" action="jogwheel" />
-    <map value="JOG_R" action="jogwheel" />
-</mapper>
