@@ -1,0 +1,79 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>Mixer</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>f,me</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>MixerBody</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>f,me</SizePolicy>
+        <Children>
+          <Template src="skins:ZENITH/channel_left.xml">
+            <SetVariable name="Group">[Channel1]</SetVariable>
+            <SetVariable name="Deck">1</SetVariable>
+            <SetVariable name="Side">left</SetVariable>
+          </Template>
+          <WidgetGroup>
+            <ObjectName>MixerCentre</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>74f,me</Size>
+            <Children>
+              <WidgetGroup><Size>0min,0me</Size></WidgetGroup>
+              <Template src="skins:ZENITH/knob.xml">
+                <SetVariable name="Key">[Channel1],pregain</SetVariable>
+                <SetVariable name="Label">GAIN 1</SetVariable>
+                <SetVariable name="Tip">Input level of deck 1</SetVariable>
+                <SetVariable name="KnobSize">30</SetVariable>
+                <SetVariable name="ArcRadius">13.5</SetVariable>
+                <SetVariable name="Unipolar">false</SetVariable>
+                <SetVariable name="CaptionWidth">72</SetVariable>
+              </Template>
+              <Template src="skins:ZENITH/knob.xml">
+                <SetVariable name="Key">[Channel2],pregain</SetVariable>
+                <SetVariable name="Label">GAIN 2</SetVariable>
+                <SetVariable name="Tip">Input level of deck 2</SetVariable>
+                <SetVariable name="KnobSize">30</SetVariable>
+                <SetVariable name="ArcRadius">13.5</SetVariable>
+                <SetVariable name="Unipolar">false</SetVariable>
+                <SetVariable name="CaptionWidth">72</SetVariable>
+              </Template>
+              <Template src="skins:ZENITH/knob.xml">
+                <SetVariable name="Key">[Master],headMix</SetVariable>
+                <SetVariable name="Label">HEADPHONE</SetVariable>
+                <SetVariable name="Tip">Headphones: cue on the left, master on the right (HEADPHONE knob)</SetVariable>
+                <SetVariable name="KnobSize">44</SetVariable>
+                <SetVariable name="ArcRadius">20.5</SetVariable>
+                <SetVariable name="Unipolar">false</SetVariable>
+                <SetVariable name="CaptionWidth">72</SetVariable>
+              </Template>
+              <WidgetGroup><Size>0min,0me</Size></WidgetGroup>
+              <Template src="skins:ZENITH/button.xml">
+                <SetVariable name="ObjectName">OutlineButton</SetVariable>
+                <SetVariable name="Size">62f,28f</SetVariable>
+                <SetVariable name="Key">[ZenithJog],shift</SetVariable>
+                <SetVariable name="Label">SHIFT</SetVariable>
+                <SetVariable name="Tip">Hold and turn a wheel to scratch (SHIFT)</SetVariable>
+              </Template>
+              <WidgetGroup><Size>0min,0me</Size></WidgetGroup>
+            </Children>
+          </WidgetGroup>
+          <Template src="skins:ZENITH/channel_right.xml">
+            <SetVariable name="Group">[Channel2]</SetVariable>
+            <SetVariable name="Deck">2</SetVariable>
+            <SetVariable name="Side">right</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+      <SliderComposed>
+        <TooltipId>crossfader</TooltipId>
+        <Size>200me,38f</Size>
+        <Slider scalemode="STRETCH">skins:ZENITH/img/xfader.svg</Slider>
+        <Handle>skins:ZENITH/img/xfader_handle.svg</Handle>
+        <Horizontal>true</Horizontal>
+        <Connection><ConfigKey>[Master],crossfader</ConfigKey></Connection>
+      </SliderComposed>
+    </Children>
+  </WidgetGroup>
+</Template>

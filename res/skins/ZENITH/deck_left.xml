@@ -1,0 +1,38 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>Deck</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>558me,374f</Size>
+    <Children>
+      <Template src="skins:ZENITH/info.xml"/>
+      <Template src="skins:ZENITH/overview.xml"/>
+      <WidgetGroup>
+        <ObjectName>Performance</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>me,266f</Size>
+        <Children>
+          <Template src="skins:ZENITH/tempo.xml"/>
+          <Template src="skins:ZENITH/jog.xml"/>
+          <WidgetGroup>
+          <ObjectName>PlayColumn</ObjectName>
+          <Layout>vertical</Layout>
+          <SizePolicy>me,me</SizePolicy>
+          <Children>
+            <Template src="skins:ZENITH/fx_left.xml"/>
+            <WidgetGroup>
+              <ObjectName>PlayRow</ObjectName>
+              <Layout>horizontal</Layout>
+              <SizePolicy>me,me</SizePolicy>
+              <Children>
+                <Template src="skins:ZENITH/pads.xml"/>
+                <Template src="skins:ZENITH/transport.xml"/>
+              </Children>
+            </WidgetGroup>
+          </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

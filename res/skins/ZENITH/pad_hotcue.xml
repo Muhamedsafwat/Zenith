@@ -1,0 +1,14 @@
+<!DOCTYPE template>
+<Template>
+  <HotcueButton>
+    <TooltipId>hotcue</TooltipId>
+    <ObjectName>Pad</ObjectName>
+    <Size>38me,40me</Size>
+    <Group><Variable name="Group"/></Group>
+    <Hotcue><Variable name="Pad"/></Hotcue>
+    <NumberStates>3</NumberStates>
+    <State><Number>0</Number><Text><Variable name="Pad"/></Text></State>
+    <State><Number>1</Number><Text><Variable name="Pad"/></Text></State>
+    <State><Number>2</Number><Text><Variable name="Pad"/></Text></State>
+  </HotcueButton>
+</Template>

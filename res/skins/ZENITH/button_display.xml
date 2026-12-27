@@ -1,0 +1,22 @@
+<!DOCTYPE template>
+<!-- Button with a text or, by means of the style sheet, an icon.
+     Variables: ObjectName, Size, Key, KeyDisplay, Label, Tip
+     KeyDisplay lights the button up, Key is what it triggers. -->
+<Template>
+  <PushButton>
+    <Tooltip><Variable name="Tip"/></Tooltip>
+    <ObjectName><Variable name="ObjectName"/></ObjectName>
+    <Size><Variable name="Size"/></Size>
+    <NumberStates>2</NumberStates>
+    <State><Number>0</Number><Text><Variable name="Label"/></Text></State>
+    <State><Number>1</Number><Text><Variable name="Label"/></Text></State>
+    <Connection>
+      <ConfigKey><Variable name="Key"/></ConfigKey>
+      <ButtonState>LeftButton</ButtonState>
+    </Connection>
+    <Connection>
+      <ConfigKey><Variable name="KeyDisplay"/></ConfigKey>
+        <ConnectValueFromWidget>false</ConnectValueFromWidget>
+    </Connection>
+  </PushButton>
+</Template>

@@ -1,0 +1,28 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>TransportColumn</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>66f,me</Size>
+    <Children>
+      <WidgetGroup><Size>0min,0me</Size></WidgetGroup>
+      <Template src="skins:ZENITH/button_display.xml">
+        <SetVariable name="ObjectName">CueButton</SetVariable>
+        <SetVariable name="Size">66f,66f</SetVariable>
+        <SetVariable name="Key"><Variable name="Group"/>,cue_default</SetVariable>
+        <SetVariable name="KeyDisplay"><Variable name="Group"/>,cue_indicator</SetVariable>
+        <SetVariable name="Label">CUE</SetVariable>
+        <SetVariable name="Tip">Cue (CUE)</SetVariable>
+      </Template>
+      <Template src="skins:ZENITH/button_display.xml">
+        <SetVariable name="ObjectName">PlayButton</SetVariable>
+        <SetVariable name="Size">66f,66f</SetVariable>
+        <SetVariable name="Key"><Variable name="Group"/>,play</SetVariable>
+        <SetVariable name="KeyDisplay"><Variable name="Group"/>,play_indicator</SetVariable>
+        <SetVariable name="Label"></SetVariable>
+        <SetVariable name="Tip">Play/pause (PLAY)</SetVariable>
+      </Template>
+      <WidgetGroup><Size>0min,0me</Size></WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

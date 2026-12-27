@@ -1,0 +1,42 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>WaveformBox</ObjectName>
+    <Layout>horizontal</Layout>
+    <Size>me,56me</Size>
+    <Children>
+      <Visual>
+        <TooltipId>waveform_display</TooltipId>
+        <Channel><Variable name="Deck"/></Channel>
+        <BgColor>#0b0b0b</BgColor>
+        <SignalColor>#c47a42</SignalColor>
+        <BeatColor>#8a8a8a</BeatColor>
+        <AxesColor>#2a2a2a</AxesColor>
+        <PlayPosColor>#ffffff</PlayPosColor>
+        <EndOfTrackColor>#e0402f</EndOfTrackColor>
+        <DefaultMark>
+          <Align>bottom|right</Align>
+          <Color>#c47a42</Color>
+          <TextColor>#ffffff</TextColor>
+          <Text> %1 </Text>
+        </DefaultMark>
+        <Mark>
+          <Control>cue_point</Control>
+          <Text>CUE</Text>
+          <Align>top|right</Align>
+          <Color>#c47a42</Color>
+          <TextColor>#ffffff</TextColor>
+        </Mark>
+        <MarkRange>
+          <StartControl>loop_start_position</StartControl>
+          <EndControl>loop_end_position</EndControl>
+          <EnabledControl>loop_enabled</EnabledControl>
+          <Color>#6ab43e</Color>
+          <Opacity>0.5</Opacity>
+          <DisabledColor>#ffffff</DisabledColor>
+          <DisabledOpacity>0.2</DisabledOpacity>
+        </MarkRange>
+      </Visual>
+    </Children>
+  </WidgetGroup>
+</Template>

@@ -1,0 +1,81 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>InfoRow</ObjectName>
+    <Layout>horizontal</Layout>
+    <Size>me,44f</Size>
+    <Children>
+      <CoverArt>
+        <Size>44f,44f</Size>
+        <Group><Variable name="Group"/></Group>
+        <DefaultCover>skins:ZENITH/img/cover.svg</DefaultCover>
+      </CoverArt>
+      <WidgetGroup>
+        <ObjectName>TitleBox</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <Children>
+          <TrackProperty>
+            <ObjectName>Title</ObjectName>
+            <Size>0me,22f</Size>
+            <Property>titleInfo</Property>
+            <Elide>right</Elide>
+            <Channel><Variable name="Deck"/></Channel>
+          </TrackProperty>
+          <TrackProperty>
+            <ObjectName>Artist</ObjectName>
+            <Size>0me,18f</Size>
+            <Property>artist</Property>
+            <Elide>right</Elide>
+            <Channel><Variable name="Deck"/></Channel>
+          </TrackProperty>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <ObjectName>TimeBox</ObjectName>
+        <Layout>vertical</Layout>
+        <Size>146f,f</Size>
+        <Children>
+          <NumberPos>
+            <ObjectName>Time</ObjectName>
+            <TooltipId>track_time</TooltipId>
+            <Size>146f,22f</Size>
+            <Alignment>right</Alignment>
+            <Channel><Variable name="Deck"/></Channel>
+            <Connection><ConfigKey><Variable name="Group"/>,playposition</ConfigKey></Connection>
+          </NumberPos>
+          <Key>
+            <ObjectName>KeyText</ObjectName>
+            <TooltipId>visual_key</TooltipId>
+            <Size>146f,18f</Size>
+            <Alignment>right</Alignment>
+            <Channel><Variable name="Deck"/></Channel>
+            <Connection><ConfigKey><Variable name="Group"/>,visual_key</ConfigKey></Connection>
+          </Key>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <ObjectName>BpmBox</ObjectName>
+        <Layout>vertical</Layout>
+        <Size>78f,f</Size>
+        <Children>
+          <NumberBpm>
+            <ObjectName>Bpm</ObjectName>
+            <TooltipId>visual_bpm</TooltipId>
+            <Size>78f,26f</Size>
+            <Channel><Variable name="Deck"/></Channel>
+            <NumberOfDigits>1</NumberOfDigits>
+            <Alignment>center</Alignment>
+            <Connection><ConfigKey><Variable name="Group"/>,visual_bpm</ConfigKey></Connection>
+          </NumberBpm>
+          <Label>
+            <ObjectName>Caption</ObjectName>
+            <Size>78f,12f</Size>
+            <Text>BPM</Text>
+            <Alignment>center</Alignment>
+          </Label>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

@@ -1,0 +1,101 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>Channel</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>f,me</SizePolicy>
+    <Children>
+      <Template src="skins:ZENITH/button.xml">
+        <SetVariable name="ObjectName">OutlineButton</SetVariable>
+        <SetVariable name="Size">92f,24f</SetVariable>
+        <SetVariable name="Key"><Variable name="Group"/>,LoadSelectedTrack</SetVariable>
+        <SetVariable name="Label">LOAD</SetVariable>
+        <SetVariable name="Tip">Load the selected track (LOAD)</SetVariable>
+      </Template>
+      <WidgetGroup>
+        <ObjectName>ChannelBody</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>f,me</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>EqColumn</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>f,me</SizePolicy>
+            <Children>
+              <Template src="skins:ZENITH/knob.xml">
+                <SetVariable name="Key">[EqualizerRack1_<Variable name="Group"/>_Effect1],parameter3</SetVariable>
+                <SetVariable name="Label">HI</SetVariable>
+                <SetVariable name="Tip">Treble (HI)</SetVariable>
+                <SetVariable name="KnobSize">36</SetVariable>
+                <SetVariable name="ArcRadius">16.5</SetVariable>
+                <SetVariable name="Unipolar">false</SetVariable>
+                <SetVariable name="CaptionWidth">46</SetVariable>
+              </Template>
+              <Template src="skins:ZENITH/knob.xml">
+                <SetVariable name="Key">[EqualizerRack1_<Variable name="Group"/>_Effect1],parameter2</SetVariable>
+                <SetVariable name="Label">MID</SetVariable>
+                <SetVariable name="Tip">Mids (MID)</SetVariable>
+                <SetVariable name="KnobSize">36</SetVariable>
+                <SetVariable name="ArcRadius">16.5</SetVariable>
+                <SetVariable name="Unipolar">false</SetVariable>
+                <SetVariable name="CaptionWidth">46</SetVariable>
+              </Template>
+              <Template src="skins:ZENITH/knob.xml">
+                <SetVariable name="Key">[EqualizerRack1_<Variable name="Group"/>_Effect1],parameter1</SetVariable>
+                <SetVariable name="Label">LOW</SetVariable>
+                <SetVariable name="Tip">Bass (LOW)</SetVariable>
+                <SetVariable name="KnobSize">36</SetVariable>
+                <SetVariable name="ArcRadius">16.5</SetVariable>
+                <SetVariable name="Unipolar">false</SetVariable>
+                <SetVariable name="CaptionWidth">46</SetVariable>
+              </Template>
+              <Template src="skins:ZENITH/knob.xml">
+                <SetVariable name="Key">[QuickEffectRack1_<Variable name="Group"/>],super1</SetVariable>
+                <SetVariable name="Label">FILTER</SetVariable>
+                <SetVariable name="Tip">Filter (FILTER)</SetVariable>
+                <SetVariable name="KnobSize">40</SetVariable>
+                <SetVariable name="ArcRadius">18.5</SetVariable>
+                <SetVariable name="Unipolar">false</SetVariable>
+                <SetVariable name="CaptionWidth">46</SetVariable>
+              </Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>FaderColumn</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>f,me</SizePolicy>
+            <Children>
+              <SliderComposed>
+                <TooltipId>channel_volume</TooltipId>
+                <Size>40f,150me</Size>
+                <Slider scalemode="STRETCH">skins:ZENITH/img/fader.svg</Slider>
+                <Handle>skins:ZENITH/img/fader_handle.svg</Handle>
+                <Horizontal>false</Horizontal>
+                <Connection><ConfigKey><Variable name="Group"/>,volume</ConfigKey></Connection>
+              </SliderComposed>
+              <VuMeter>
+                <TooltipId>channel_VuMeter</TooltipId>
+                <Size>8f,150me</Size>
+                <PathBack scalemode="STRETCH">skins:ZENITH/img/vu_bg.svg</PathBack>
+                <PathVu scalemode="STRETCH">skins:ZENITH/img/vu.svg</PathVu>
+                <Horizontal>false</Horizontal>
+                <PeakHoldSize>2</PeakHoldSize>
+                <PeakHoldTime>500</PeakHoldTime>
+                <PeakFallTime>50</PeakFallTime>
+                <PeakFallStep>1</PeakFallStep>
+                <Connection><ConfigKey><Variable name="Group"/>,vu_meter</ConfigKey></Connection>
+              </VuMeter>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <Template src="skins:ZENITH/button.xml">
+        <SetVariable name="ObjectName">PflButton</SetVariable>
+        <SetVariable name="Size">92f,24f</SetVariable>
+        <SetVariable name="Key"><Variable name="Group"/>,pfl</SetVariable>
+        <SetVariable name="Label"></SetVariable>
+        <SetVariable name="Tip">Listen in the headphones (HEADPHONE button)</SetVariable>
+      </Template>
+    </Children>
+  </WidgetGroup>
+</Template>

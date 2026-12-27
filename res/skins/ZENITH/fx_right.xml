@@ -1,0 +1,42 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>FxRow</ObjectName>
+    <Layout>horizontal</Layout>
+    <Size>me,46f</Size>
+    <Children>
+      <EffectSelector>
+        <Tooltip>Choose the effect (SELECT)</Tooltip>
+        <Size>90me,24f</Size>
+        <EffectRack>1</EffectRack>
+        <EffectUnit><Variable name="Deck"/></EffectUnit>
+        <Effect>1</Effect>
+      </EffectSelector>
+      <Template src="skins:ZENITH/knob.xml">
+        <SetVariable name="Key">[EffectRack1_EffectUnit<Variable name="Deck"/>_Effect1],beat</SetVariable>
+        <SetVariable name="Label">BEAT</SetVariable>
+        <SetVariable name="Tip">Effect timing, or its main setting if it has no timing (BEAT)</SetVariable>
+        <SetVariable name="KnobSize">30</SetVariable>
+        <SetVariable name="ArcRadius">13.5</SetVariable>
+        <SetVariable name="Unipolar">true</SetVariable>
+        <SetVariable name="CaptionWidth">40</SetVariable>
+      </Template>
+      <Template src="skins:ZENITH/knob.xml">
+        <SetVariable name="Key">[EffectRack1_EffectUnit<Variable name="Deck"/>],mix</SetVariable>
+        <SetVariable name="Label">DEPTH</SetVariable>
+        <SetVariable name="Tip">Effect depth: dry/wet mix (DEPTH)</SetVariable>
+        <SetVariable name="KnobSize">30</SetVariable>
+        <SetVariable name="ArcRadius">13.5</SetVariable>
+        <SetVariable name="Unipolar">true</SetVariable>
+        <SetVariable name="CaptionWidth">40</SetVariable>
+      </Template>
+      <Template src="skins:ZENITH/button.xml">
+        <SetVariable name="ObjectName">RoundButton</SetVariable>
+        <SetVariable name="Size">28f,28f</SetVariable>
+        <SetVariable name="Key">[EffectRack1_EffectUnit<Variable name="Deck"/>_Effect1],enabled</SetVariable>
+        <SetVariable name="Label">ON</SetVariable>
+        <SetVariable name="Tip">Effect on/off (FX ON)</SetVariable>
+      </Template>
+    </Children>
+  </WidgetGroup>
+</Template>

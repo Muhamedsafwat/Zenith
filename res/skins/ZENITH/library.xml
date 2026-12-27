@@ -1,0 +1,34 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <!-- "i": the library gets what the decks leave, never the other way round -->
+    <ObjectName>LibraryArea</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,i</SizePolicy>
+    <Children>
+      <Splitter>
+        <ObjectName>LibrarySplitter</ObjectName>
+        <SizePolicy>me,me</SizePolicy>
+        <SplitSizes>240,1200</SplitSizes>
+        <SplitSizesConfigKey>[Skin],zenith_library_splitsize</SplitSizesConfigKey>
+        <Collapsible>1,0</Collapsible>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>Sidebar</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <SearchBox></SearchBox>
+              <LibrarySidebar></LibrarySidebar>
+            </Children>
+          </WidgetGroup>
+          <Library>
+            <ShowButtonText>false</ShowButtonText>
+            <TrackTableBackgroundColorOpacity>0.175</TrackTableBackgroundColorOpacity>
+            <SignalColor>#c47a42</SignalColor>
+          </Library>
+        </Children>
+      </Splitter>
+    </Children>
+  </WidgetGroup>
+</Template>

@@ -1,0 +1,41 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>TopBar</ObjectName>
+    <Layout>horizontal</Layout>
+    <Size>me,38f</Size>
+    <Children>
+      <WidgetGroup><ObjectName>Logo</ObjectName><Size>112f,34f</Size></WidgetGroup>
+      <WidgetGroup><Size>0me,0min</Size></WidgetGroup>
+      <Template src="skins:ZENITH/button_display.xml">
+        <SetVariable name="ObjectName">SmallButton</SetVariable>
+        <SetVariable name="Size">60f,22f</SetVariable>
+        <SetVariable name="Key">[Recording],toggle_recording</SetVariable>
+        <SetVariable name="KeyDisplay">[Recording],status</SetVariable>
+        <SetVariable name="Label">REC</SetVariable>
+        <SetVariable name="Tip">Record the mix</SetVariable>
+      </Template>
+      <Label><ObjectName>BarCaption</ObjectName><Size>76f,20f</Size><Text>PHONES</Text><Alignment>right</Alignment></Label>
+      <KnobComposed>
+        <Tooltip>Headphone volume</Tooltip>
+        <Size>30f,30f</Size>
+        <Knob>skins:ZENITH/img/knob_pointer.svg</Knob>
+        <BackPath>skins:ZENITH/img/knob_bg.svg</BackPath>
+        <MinAngle>-135</MinAngle>
+        <MaxAngle>135</MaxAngle>
+        <Connection><ConfigKey>[Master],headGain</ConfigKey></Connection>
+      </KnobComposed>
+      <Label><ObjectName>BarCaption</ObjectName><Size>76f,20f</Size><Text>MASTER</Text><Alignment>right</Alignment></Label>
+      <KnobComposed>
+        <Tooltip>Master volume</Tooltip>
+        <Size>30f,30f</Size>
+        <Knob>skins:ZENITH/img/knob_pointer.svg</Knob>
+        <BackPath>skins:ZENITH/img/knob_bg.svg</BackPath>
+        <MinAngle>-135</MinAngle>
+        <MaxAngle>135</MaxAngle>
+        <Connection><ConfigKey>[Master],gain</ConfigKey></Connection>
+      </KnobComposed>
+      <Time><ObjectName>Clock</ObjectName><Size>62f,22f</Size><ShowSeconds>false</ShowSeconds></Time>
+    </Children>
+  </WidgetGroup>
+</Template>

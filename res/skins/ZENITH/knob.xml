@@ -1,0 +1,40 @@
+<!DOCTYPE template>
+<!-- Knob with a caption. Variables: Key, Label, Tip, KnobSize, Unipolar -->
+<Template>
+  <WidgetGroup>
+    <ObjectName>KnobBox</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>f,f</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <Children>
+          <WidgetGroup><Size>0me,0min</Size></WidgetGroup>
+          <KnobComposed>
+            <Tooltip><Variable name="Tip"/></Tooltip>
+            <Size><Variable name="KnobSize"/>f,<Variable name="KnobSize"/>f</Size>
+            <Knob>skins:ZENITH/img/knob_pointer.svg</Knob>
+            <BackPath>skins:ZENITH/img/knob_bg.svg</BackPath>
+            <MinAngle>-135</MinAngle>
+            <MaxAngle>135</MaxAngle>
+            <ArcRadius><Variable name="ArcRadius"/></ArcRadius>
+            <ArcColor>#c47a42</ArcColor>
+            <ArcBgColor>#2a2a2a</ArcBgColor>
+            <ArcThickness>2</ArcThickness>
+            <ArcBgThickness>2</ArcBgThickness>
+            <ArcUnipolar><Variable name="Unipolar"/></ArcUnipolar>
+            <Connection><ConfigKey><Variable name="Key"/></ConfigKey></Connection>
+          </KnobComposed>
+          <WidgetGroup><Size>0me,0min</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <Label>
+        <ObjectName>Caption</ObjectName>
+        <Size><Variable name="CaptionWidth"/>f,11f</Size>
+        <Text><Variable name="Label"/></Text>
+        <Alignment>center</Alignment>
+      </Label>
+    </Children>
+  </WidgetGroup>
+</Template>

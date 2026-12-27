@@ -1,0 +1,113 @@
+/* ZENITH skin. Copper: #c47a42, play: #6ab43e */
+#Mixxx, WWidgetGroup { background-color: #000000; }
+QWidget { font-family: "Open Sans"; color: #d8d8d8; }
+WWidgetGroup { qproperty-layoutSpacing: 0; qproperty-layoutContentsMargins: rect(0 0 0 0); }
+
+#TopBar { qproperty-layoutSpacing: 8; qproperty-layoutContentsMargins: rect(5 0 6 0); }
+#Logo { image: url(skins:ZENITH/img/logo.svg); }
+#BarCaption { font-size: 10px; color: #9a9a9a; }
+#Clock { font-size: 15px; font-weight: 600; }
+
+#Waveforms { qproperty-layoutSpacing: 2; qproperty-layoutContentsMargins: rect(0 0 0 3); }
+#Decks { qproperty-layoutSpacing: 6; qproperty-layoutContentsMargins: rect(3 0 3 3); }
+
+#Deck, #Deck WWidgetGroup, #Mixer, #Mixer WWidgetGroup { background-color: #121212; }
+#Deck, #Mixer { border: 1px solid #262626; border-radius: 6px; }
+#Deck { qproperty-layoutSpacing: 4; qproperty-layoutContentsMargins: rect(4 3 4 4); }
+#FxRow { qproperty-layoutSpacing: 8; qproperty-layoutAlignment: 'AlignVCenter'; }
+#InfoRow { qproperty-layoutSpacing: 8; qproperty-layoutAlignment: 'AlignVCenter'; }
+#PlayColumn { qproperty-layoutSpacing: 4; }
+#PlayRow { qproperty-layoutSpacing: 8; }
+#Performance { qproperty-layoutSpacing: 8; qproperty-layoutContentsMargins: rect(0 2 0 0); }
+#TempoColumn, #TransportColumn { qproperty-layoutSpacing: 4; qproperty-layoutAlignment: 'AlignHCenter'; }
+#TransportColumn { qproperty-layoutSpacing: 10; }
+#JogColumn { qproperty-layoutSpacing: 4; qproperty-layoutAlignment: 'AlignHCenter'; }
+#LoopRow { qproperty-layoutSpacing: 6; }
+#PadsColumn, #PadPage { qproperty-layoutSpacing: 6; }
+#PadRow, #ModeRow { qproperty-layoutSpacing: 6; }
+
+#Mixer { qproperty-layoutSpacing: 4; qproperty-layoutContentsMargins: rect(4 3 4 2); qproperty-layoutAlignment: 'AlignHCenter'; }
+#MixerBody { qproperty-layoutSpacing: 2; }
+#MixerCentre { qproperty-layoutSpacing: 4; qproperty-layoutAlignment: 'AlignHCenter'; }
+#Channel { qproperty-layoutSpacing: 6; qproperty-layoutAlignment: 'AlignHCenter'; }
+#ChannelBody { qproperty-layoutSpacing: 2; }
+#FaderColumn { qproperty-layoutSpacing: 2; }
+#KnobBox { qproperty-layoutAlignment: 'AlignHCenter'; }
+
+#Caption { font-size: 9px; color: #a8a8a8; }
+#Title { font-size: 16px; font-weight: 600; color: #ffffff; }
+#Artist { font-size: 12px; color: #9a9a9a; }
+#Time { font-size: 14px; font-weight: 600; color: #ffffff; }
+#KeyText { font-size: 12px; color: #c47a42; }
+#Bpm { font-size: 21px; font-weight: 700; color: #ffffff; }
+#Rate { font-size: 10px; color: #d8d8d8; }
+
+/* Buttons */
+WPushButton {
+  background-color: #161616; color: #c47a42;
+  border: 1px solid #c47a42; border-radius: 4px;
+  font-size: 11px; font-weight: 600; outline: none;
+}
+WPushButton:hover { background-color: #241a13; }
+WPushButton[pressed="true"], WPushButton[displayValue="1"], WPushButton[displayValue="2"] {
+  background-color: #c47a42; color: #0b0b0b;
+}
+#SmallButton { font-size: 9px; border-color: #555555; color: #c8c8c8; }
+#SmallButton[displayValue="1"], #SmallButton[displayValue="2"] { border-color: #c47a42; color: #0b0b0b; }
+#RoundButton { border-width: 2px; border-radius: 14px; font-size: 10px; }
+#CueButton { border-width: 3px; border-radius: 33px; font-size: 16px; }
+#PlayButton { border: 3px solid #6ab43e; border-radius: 33px; image: url(skins:ZENITH/img/play.svg); }
+#PlayButton:hover { background-color: #16240f; }
+#PlayButton[displayValue="1"], #PlayButton[pressed="true"] { background-color: #6ab43e; image: url(skins:ZENITH/img/play_on.svg); }
+#PflButton { image: url(skins:ZENITH/img/headphones.svg); }
+#PflButton[displayValue="1"] { image: url(skins:ZENITH/img/headphones_on.svg); }
+
+/* Pads */
+#Pad, #PadLoop, #PadClear { border-radius: 5px; font-size: 14px; }
+#Pad[displayValue="0"] { background-color: #1c1613; border-color: #5e3f28; color: #c47a42; }
+#Pad[displayValue="1"], #Pad[displayValue="2"] { border-color: #000000; color: #0b0b0b; }
+#PadLoop { background-color: #1c1613; border-color: #8a5a35; }
+#PadClear { background-color: #1a1010; border-color: #e0402f; color: #e0402f; }
+
+/* Effect list */
+WEffectSelector { background-color: #161616; color: #ffffff; border: 1px solid #555555; border-radius: 4px; padding-left: 8px; font-size: 13px; }
+WEffectSelector::drop-down { border: 0; width: 20px; }
+WEffectSelector::down-arrow { image: url(skins:ZENITH/img/arrow_down.svg); width: 10px; height: 10px; }
+WEffectSelector QAbstractItemView { background-color: #161616; color: #d8d8d8; selection-background-color: #c47a42; selection-color: #0b0b0b; }
+
+/* Library */
+#LibraryArea { qproperty-layoutContentsMargins: rect(3 0 3 3); }
+#Sidebar { qproperty-layoutSpacing: 4; }
+WSearchLineEdit { background-color: #161616; color: #ffffff; border: 1px solid #555555; border-radius: 4px; padding: 3px 6px; font-size: 13px; }
+WSearchLineEdit:focus { border-color: #c47a42; }
+WSearchLineEdit::drop-down { border: 0; width: 18px; }
+WSearchLineEdit::down-arrow { image: url(skins:ZENITH/img/arrow_down.svg); width: 10px; height: 10px; }
+WSearchLineEdit QToolButton { border: 0; background: transparent; }
+WLibrarySidebar, WTrackTableView, WLibraryTextBrowser {
+  background-color: #0e0e0e; alternate-background-color: #141414; color: #d8d8d8;
+  border: 1px solid #262626; selection-background-color: #8a5a35; selection-color: #ffffff;
+}
+WTrackTableView:focus, WLibrarySidebar:focus { border-color: #c47a42; }
+WLibrarySidebar::item { height: 22px; }
+WLibrarySidebar::item:selected { background-color: #8a5a35; color: #ffffff; }
+WLibrarySidebar::branch:selected { background-color: #8a5a35; }
+WLibrarySidebar::branch:closed:has-children { image: url(skins:ZENITH/img/branch_closed.svg); }
+WLibrarySidebar::branch:open:has-children { image: url(skins:ZENITH/img/arrow_down.svg); }
+WLibrary QPushButton { background-color: #161616; color: #c47a42; border: 1px solid #8a5a35; border-radius: 4px; padding: 3px 10px; }
+WLibrary QPushButton:checked, WLibrary QPushButton:pressed { background-color: #c47a42; color: #0b0b0b; }
+WLibrary QPushButton:disabled { color: #666666; border-color: #333333; }
+QHeaderView { background-color: #161616; }
+QHeaderView::section { background-color: #161616; color: #a8a8a8; border: 0; border-right: 1px solid #2a2a2a; padding: 3px 5px; }
+QTableCornerButton::section { background-color: #161616; border: 0; }
+QScrollBar:vertical { background: #0e0e0e; width: 11px; }
+QScrollBar:horizontal { background: #0e0e0e; height: 11px; }
+QScrollBar::handle { background: #444444; border-radius: 4px; margin: 2px; min-height: 24px; min-width: 24px; }
+QScrollBar::handle:hover { background: #c47a42; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+QSplitter::handle { background-color: #000000; }
+QSplitter::handle:horizontal { width: 6px; }
+
+QMenu, QToolTip { background-color: #1a1a1a; color: #d8d8d8; border: 1px solid #444444; }
+QMenu::item:selected { background-color: #c47a42; color: #0b0b0b; }
+QMenu::item:disabled { color: #666666; }

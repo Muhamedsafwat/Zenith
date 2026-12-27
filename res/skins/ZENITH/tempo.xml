@@ -1,0 +1,47 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>TempoColumn</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>50f,me</Size>
+    <Children>
+      <Label>
+        <ObjectName>Caption</ObjectName>
+        <Size>50f,12f</Size>
+        <Text>TEMPO</Text>
+        <Alignment>center</Alignment>
+      </Label>
+      <SliderComposed>
+        <TooltipId>rate</TooltipId>
+        <Size>50f,80me</Size>
+        <Slider scalemode="STRETCH">skins:ZENITH/img/fader.svg</Slider>
+        <Handle>skins:ZENITH/img/tempo_handle.svg</Handle>
+        <Horizontal>false</Horizontal>
+        <Connection><ConfigKey><Variable name="Group"/>,rate</ConfigKey></Connection>
+      </SliderComposed>
+      <NumberRate>
+        <ObjectName>Rate</ObjectName>
+        <TooltipId>rate_display</TooltipId>
+        <Size>50f,14f</Size>
+        <Channel><Variable name="Deck"/></Channel>
+        <NumberOfDigits>2</NumberOfDigits>
+        <Alignment>center</Alignment>
+        <Connection><ConfigKey><Variable name="Group"/>,rate_ratio</ConfigKey></Connection>
+      </NumberRate>
+      <Template src="skins:ZENITH/button.xml">
+        <SetVariable name="ObjectName">SmallButton</SetVariable>
+        <SetVariable name="Size">50f,20f</SetVariable>
+        <SetVariable name="Key"><Variable name="Group"/>,sync_enabled</SetVariable>
+        <SetVariable name="Label">SYNC</SetVariable>
+        <SetVariable name="Tip">Match the tempo of the other deck (SHIFT + PLAY)</SetVariable>
+      </Template>
+      <Template src="skins:ZENITH/button.xml">
+        <SetVariable name="ObjectName">SmallButton</SetVariable>
+        <SetVariable name="Size">50f,20f</SetVariable>
+        <SetVariable name="Key"><Variable name="Group"/>,keylock</SetVariable>
+        <SetVariable name="Label">KEY LOCK</SetVariable>
+        <SetVariable name="Tip">Keep the pitch when the tempo changes</SetVariable>
+      </Template>
+    </Children>
+  </WidgetGroup>
+</Template>
