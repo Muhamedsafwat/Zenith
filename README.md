@@ -1,14 +1,14 @@
-<p align="center"><img src="res/images/zenith_logo.svg" alt="ZENITH" width="320"></p>
-
 # ZENITH DJ
 
 ZENITH DJ is DJ software for the ZENITH two-deck controller. Its jog wheels are
 two ordinary computer mice: the app reads each mouse separately and uses it to
-nudge and scratch its own deck, with no MIDI bridge in between.
+nudge and scratch its own deck, with no MIDI bridge in between. and the controller itself is built on ESP32-S3.
 
 It is based on [Mixxx] 2.7 (alpha) and keeps Mixxx's audio engine, library,
 effects and controller support. ZENITH DJ is an independent project and is not
 affiliated with or endorsed by the Mixxx project.
+
+<p align="center"><img src="docs/images/layout.png" alt="The ZENITH DJ window: two decks with jog wheels and pads, a mixer between them and the track library below" width="900"></p>
 
 ## What it adds to Mixxx
 
@@ -26,7 +26,7 @@ affiliated with or endorsed by the Mixxx project.
 | Mouse jog wheels                       | Working on macOS.                                        |
 | Windows                                | Mouse code is written but has never been run on Windows. |
 | Linux                                  | No mouse jog wheel support.                              |
-| ZENITH controller (ESP32-S3, USB MIDI) | Planned. The hardware is still being built.              |
+| ZENITH controller (ESP32-S3, USB MIDI) | In progress                                              |
 | Stems                                  | Not in the ZENITH skin yet.                              |
 
 ## Setting up the jog wheels
@@ -40,8 +40,8 @@ affiliated with or endorsed by the Mixxx project.
    **Finish**.
 
 Turning a wheel nudges the track. **Hold SHIFT and turn a wheel to scratch.**
-Only the deck you turn is affected. Without the controller, hold the on-screen
-SHIFT button with a trackpad or a third mouse.
+Only the deck you turn is affected. Without the controller, click the on-screen
+SHIFT button to keep SHIFT on, and click it again to turn it off.
 
 ## Controls
 
@@ -54,7 +54,7 @@ These are the controls to use when mapping hardware. `N` is the deck number, 1 o
 | LOOP IN, OUT, ON    | Set a loop, turn it on or off                       | `[ChannelN],loop_in`, `loop_out`, `reloop_toggle`            |
 | HOT CUES, LOOP      | Choose what the pads do                             | `[ZenithPads],left_hotcues`, `left_loops` (deck 2: `right_`) |
 | Pads, HOT CUES mode | Set or play hot cues 1-8                            | `[ChannelN],hotcue_X_activate`                               |
-| Pads, LOOP mode     | Loop 1/4 to 32 beats                                | `[ChannelN],beatloop_X_toggle`                               |
+| Pads, LOOP mode     | Loop 1/16 to 8 beats                                | `[ChannelN],beatloop_X_toggle`                               |
 | LOAD                | Load the selected track                             | `[ChannelN],LoadSelectedTrack`                               |
 | HI, MID, LOW        | Equalizer                                           | `[EqualizerRack1_[ChannelN]_Effect1],parameter3`, `2`, `1`   |
 | FILTER              | Filter                                              | `[QuickEffectRack1_[ChannelN]],super1`                       |
@@ -96,15 +96,14 @@ changes to the skin only need a restart of the app.
 
 ## Where things are
 
-| Path                                       | Contents                                                                                      |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `src/input/mouse/`                         | Mouse capture, calibration and jog processing                                                 |
-| `src/input/padmodecontrols.*`              | Pad mode controls                                                                             |
-| `src/preferences/dialog/dlgprefmousejog.*` | The Mouse Jog Wheels preferences page                                                         |
-| `src/test/mousejog_test.cpp`               | Tests for the above                                                                           |
-| `res/skins/ZENITH/`                        | The ZENITH skin                                                                               |
-| `docs/ZENITH_ARCHITECTURE.md`              | Technical design                                                                              |
-| `MouseMidiBridge/`                         | The earlier Windows app that turned mice into MIDI for VirtualDJ. ZENITH DJ does not need it. |
+| Path                                       | Contents                                      |
+| ------------------------------------------ | --------------------------------------------- |
+| `src/input/mouse/`                         | Mouse capture, calibration and jog processing |
+| `src/input/padmodecontrols.*`              | Pad mode controls                             |
+| `src/preferences/dialog/dlgprefmousejog.*` | The Mouse Jog Wheels preferences page         |
+| `src/test/mousejog_test.cpp`               | Tests for the above                           |
+| `res/skins/ZENITH/`                        | The ZENITH skin                               |
+| `docs/ZENITH_ARCHITECTURE.md`              | Technical design                              |
 
 Everything else comes from Mixxx.
 
@@ -112,8 +111,7 @@ Everything else comes from Mixxx.
 
 The [Mixxx manual] covers everything ZENITH DJ shares with Mixxx, such as the
 library, effects, sound setup and recording. Please don't report ZENITH DJ
-problems to the Mixxx project. [CONTRIBUTING.md](CONTRIBUTING.md) is Mixxx's own
-guide and describes contributing to Mixxx, though its code style notes apply here too.
+problems to the Mixxx project.
 
 ## License and credits
 

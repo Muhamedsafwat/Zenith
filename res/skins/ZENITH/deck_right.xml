@@ -3,14 +3,14 @@
   <WidgetGroup>
     <ObjectName>Deck</ObjectName>
     <Layout>vertical</Layout>
-    <Size>558me,374f</Size>
+    <Size>558me,330f</Size>
     <Children>
       <Template src="skins:ZENITH/info.xml"/>
       <Template src="skins:ZENITH/overview.xml"/>
       <WidgetGroup>
         <ObjectName>Performance</ObjectName>
         <Layout>horizontal</Layout>
-        <Size>me,266f</Size>
+        <Size>me,222f</Size>
         <Children>
           <WidgetGroup>
           <ObjectName>PlayColumn</ObjectName>

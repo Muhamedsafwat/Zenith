@@ -5,6 +5,7 @@
     <Layout>vertical</Layout>
     <SizePolicy>me,me</SizePolicy>
     <Children>
+      <WidgetGroup><Size>0min,0me</Size></WidgetGroup>
       <WidgetGroup>
         <ObjectName>ModeRow</ObjectName>
         <Layout>horizontal</Layout>
@@ -12,14 +13,14 @@
         <Children>
           <Template src="skins:ZENITH/button.xml">
             <SetVariable name="ObjectName">OutlineButton</SetVariable>
-            <SetVariable name="Size">70me,24f</SetVariable>
+            <SetVariable name="Size">70me,28f</SetVariable>
             <SetVariable name="Key">[ZenithPads],<Variable name="Side"/>_hotcues</SetVariable>
             <SetVariable name="Label">HOT CUES</SetVariable>
             <SetVariable name="Tip">Pads trigger hot cues</SetVariable>
           </Template>
           <Template src="skins:ZENITH/button.xml">
             <SetVariable name="ObjectName">OutlineButton</SetVariable>
-            <SetVariable name="Size">70me,24f</SetVariable>
+            <SetVariable name="Size">70me,28f</SetVariable>
             <SetVariable name="Key">[ZenithPads],<Variable name="Side"/>_loops</SetVariable>
             <SetVariable name="Label">LOOP</SetVariable>
             <SetVariable name="Tip">Pads trigger loops</SetVariable>
@@ -29,17 +30,17 @@
       <WidgetGroup>
         <ObjectName>PadMode</ObjectName>
         <Layout>vertical</Layout>
-        <SizePolicy>me,me</SizePolicy>
+        <SizePolicy>me,f</SizePolicy>
         <Children>
           <WidgetGroup>
             <ObjectName>PadPage</ObjectName>
             <Layout>vertical</Layout>
-            <SizePolicy>me,me</SizePolicy>
+            <SizePolicy>me,f</SizePolicy>
             <Children>
               <WidgetGroup>
                 <ObjectName>PadRow</ObjectName>
                 <Layout>horizontal</Layout>
-                <SizePolicy>me,me</SizePolicy>
+                <SizePolicy>me,f</SizePolicy>
                 <Children>
                   <Template src="skins:ZENITH/pad_hotcue.xml">
                     <SetVariable name="Pad">1</SetVariable>
@@ -58,7 +59,7 @@
               <WidgetGroup>
                 <ObjectName>PadRow</ObjectName>
                 <Layout>horizontal</Layout>
-                <SizePolicy>me,me</SizePolicy>
+                <SizePolicy>me,f</SizePolicy>
                 <Children>
                   <Template src="skins:ZENITH/pad_hotcue.xml">
                     <SetVariable name="Pad">5</SetVariable>
@@ -80,37 +81,37 @@
           <WidgetGroup>
             <ObjectName>PadPage</ObjectName>
             <Layout>vertical</Layout>
-            <SizePolicy>me,me</SizePolicy>
+            <SizePolicy>me,f</SizePolicy>
             <Children>
               <WidgetGroup>
                 <ObjectName>PadRow</ObjectName>
                 <Layout>horizontal</Layout>
-                <SizePolicy>me,me</SizePolicy>
+                <SizePolicy>me,f</SizePolicy>
                 <Children>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadClear</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,hotcue_1_clear</SetVariable>
                     <SetVariable name="Label">DEL 1</SetVariable>
                     <SetVariable name="Tip">Delete hot cue 1 (SHIFT + pad 1)</SetVariable>
                   </Template>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadClear</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,hotcue_2_clear</SetVariable>
                     <SetVariable name="Label">DEL 2</SetVariable>
                     <SetVariable name="Tip">Delete hot cue 2 (SHIFT + pad 2)</SetVariable>
                   </Template>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadClear</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,hotcue_3_clear</SetVariable>
                     <SetVariable name="Label">DEL 3</SetVariable>
                     <SetVariable name="Tip">Delete hot cue 3 (SHIFT + pad 3)</SetVariable>
                   </Template>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadClear</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,hotcue_4_clear</SetVariable>
                     <SetVariable name="Label">DEL 4</SetVariable>
                     <SetVariable name="Tip">Delete hot cue 4 (SHIFT + pad 4)</SetVariable>
@@ -120,32 +121,32 @@
               <WidgetGroup>
                 <ObjectName>PadRow</ObjectName>
                 <Layout>horizontal</Layout>
-                <SizePolicy>me,me</SizePolicy>
+                <SizePolicy>me,f</SizePolicy>
                 <Children>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadClear</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,hotcue_5_clear</SetVariable>
                     <SetVariable name="Label">DEL 5</SetVariable>
                     <SetVariable name="Tip">Delete hot cue 5 (SHIFT + pad 5)</SetVariable>
                   </Template>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadClear</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,hotcue_6_clear</SetVariable>
                     <SetVariable name="Label">DEL 6</SetVariable>
                     <SetVariable name="Tip">Delete hot cue 6 (SHIFT + pad 6)</SetVariable>
                   </Template>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadClear</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,hotcue_7_clear</SetVariable>
                     <SetVariable name="Label">DEL 7</SetVariable>
                     <SetVariable name="Tip">Delete hot cue 7 (SHIFT + pad 7)</SetVariable>
                   </Template>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadClear</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,hotcue_8_clear</SetVariable>
                     <SetVariable name="Label">DEL 8</SetVariable>
                     <SetVariable name="Tip">Delete hot cue 8 (SHIFT + pad 8)</SetVariable>
@@ -161,80 +162,80 @@
       <WidgetGroup>
         <ObjectName>PadMode</ObjectName>
         <Layout>vertical</Layout>
-        <SizePolicy>me,me</SizePolicy>
+        <SizePolicy>me,f</SizePolicy>
         <Children>
           <WidgetGroup>
             <ObjectName>PadPage</ObjectName>
             <Layout>vertical</Layout>
-            <SizePolicy>me,me</SizePolicy>
+            <SizePolicy>me,f</SizePolicy>
             <Children>
               <WidgetGroup>
                 <ObjectName>PadRow</ObjectName>
                 <Layout>horizontal</Layout>
-                <SizePolicy>me,me</SizePolicy>
+                <SizePolicy>me,f</SizePolicy>
                 <Children>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadLoop</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
+                    <SetVariable name="Key"><Variable name="Group"/>,beatloop_0.0625_toggle</SetVariable>
+                    <SetVariable name="Label">1/16</SetVariable>
+                    <SetVariable name="Tip">Loop 1/16 beat (pad 1)</SetVariable>
+                  </Template>
+                  <Template src="skins:ZENITH/button.xml">
+                    <SetVariable name="ObjectName">PadLoop</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
+                    <SetVariable name="Key"><Variable name="Group"/>,beatloop_0.125_toggle</SetVariable>
+                    <SetVariable name="Label">1/8</SetVariable>
+                    <SetVariable name="Tip">Loop 1/8 beat (pad 2)</SetVariable>
+                  </Template>
+                  <Template src="skins:ZENITH/button.xml">
+                    <SetVariable name="ObjectName">PadLoop</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,beatloop_0.25_toggle</SetVariable>
                     <SetVariable name="Label">1/4</SetVariable>
-                    <SetVariable name="Tip">Loop 1/4 beats (pad 1)</SetVariable>
+                    <SetVariable name="Tip">Loop 1/4 beat (pad 3)</SetVariable>
                   </Template>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadLoop</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,beatloop_0.5_toggle</SetVariable>
                     <SetVariable name="Label">1/2</SetVariable>
-                    <SetVariable name="Tip">Loop 1/2 beats (pad 2)</SetVariable>
-                  </Template>
-                  <Template src="skins:ZENITH/button.xml">
-                    <SetVariable name="ObjectName">PadLoop</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
-                    <SetVariable name="Key"><Variable name="Group"/>,beatloop_1_toggle</SetVariable>
-                    <SetVariable name="Label">1</SetVariable>
-                    <SetVariable name="Tip">Loop 1 beats (pad 3)</SetVariable>
-                  </Template>
-                  <Template src="skins:ZENITH/button.xml">
-                    <SetVariable name="ObjectName">PadLoop</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
-                    <SetVariable name="Key"><Variable name="Group"/>,beatloop_2_toggle</SetVariable>
-                    <SetVariable name="Label">2</SetVariable>
-                    <SetVariable name="Tip">Loop 2 beats (pad 4)</SetVariable>
+                    <SetVariable name="Tip">Loop 1/2 beat (pad 4)</SetVariable>
                   </Template>
                 </Children>
               </WidgetGroup>
               <WidgetGroup>
                 <ObjectName>PadRow</ObjectName>
                 <Layout>horizontal</Layout>
-                <SizePolicy>me,me</SizePolicy>
+                <SizePolicy>me,f</SizePolicy>
                 <Children>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadLoop</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
+                    <SetVariable name="Key"><Variable name="Group"/>,beatloop_1_toggle</SetVariable>
+                    <SetVariable name="Label">1</SetVariable>
+                    <SetVariable name="Tip">Loop 1 beat (pad 5)</SetVariable>
+                  </Template>
+                  <Template src="skins:ZENITH/button.xml">
+                    <SetVariable name="ObjectName">PadLoop</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
+                    <SetVariable name="Key"><Variable name="Group"/>,beatloop_2_toggle</SetVariable>
+                    <SetVariable name="Label">2</SetVariable>
+                    <SetVariable name="Tip">Loop 2 beats (pad 6)</SetVariable>
+                  </Template>
+                  <Template src="skins:ZENITH/button.xml">
+                    <SetVariable name="ObjectName">PadLoop</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,beatloop_4_toggle</SetVariable>
                     <SetVariable name="Label">4</SetVariable>
-                    <SetVariable name="Tip">Loop 4 beats (pad 5)</SetVariable>
+                    <SetVariable name="Tip">Loop 4 beats (pad 7)</SetVariable>
                   </Template>
                   <Template src="skins:ZENITH/button.xml">
                     <SetVariable name="ObjectName">PadLoop</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
+                    <SetVariable name="Size">38me,47f</SetVariable>
                     <SetVariable name="Key"><Variable name="Group"/>,beatloop_8_toggle</SetVariable>
                     <SetVariable name="Label">8</SetVariable>
-                    <SetVariable name="Tip">Loop 8 beats (pad 6)</SetVariable>
-                  </Template>
-                  <Template src="skins:ZENITH/button.xml">
-                    <SetVariable name="ObjectName">PadLoop</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
-                    <SetVariable name="Key"><Variable name="Group"/>,beatloop_16_toggle</SetVariable>
-                    <SetVariable name="Label">16</SetVariable>
-                    <SetVariable name="Tip">Loop 16 beats (pad 7)</SetVariable>
-                  </Template>
-                  <Template src="skins:ZENITH/button.xml">
-                    <SetVariable name="ObjectName">PadLoop</SetVariable>
-                    <SetVariable name="Size">38me,40me</SetVariable>
-                    <SetVariable name="Key"><Variable name="Group"/>,beatloop_32_toggle</SetVariable>
-                    <SetVariable name="Label">32</SetVariable>
-                    <SetVariable name="Tip">Loop 32 beats (pad 8)</SetVariable>
+                    <SetVariable name="Tip">Loop 8 beats (pad 8)</SetVariable>
                   </Template>
                 </Children>
               </WidgetGroup>
@@ -243,6 +244,7 @@
         </Children>
         <Connection><ConfigKey>[ZenithPads],<Variable name="Side"/>_loops</ConfigKey><BindProperty>visible</BindProperty></Connection>
       </WidgetGroup>
+      <WidgetGroup><Size>0min,0me</Size></WidgetGroup>
     </Children>
   </WidgetGroup>
 </Template>

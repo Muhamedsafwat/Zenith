@@ -47,7 +47,7 @@
     <WidgetGroup>
       <ObjectName>Decks</ObjectName>
       <Layout>horizontal</Layout>
-      <Size>0me,380f</Size>
+      <Size>0me,336f</Size>
       <Children>
         <Template src="skins:ZENITH/deck_left.xml">
           <SetVariable name="Group">[Channel1]</SetVariable>

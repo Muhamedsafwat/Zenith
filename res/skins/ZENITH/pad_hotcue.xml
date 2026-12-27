@@ -3,7 +3,7 @@
   <HotcueButton>
     <TooltipId>hotcue</TooltipId>
     <ObjectName>Pad</ObjectName>
-    <Size>38me,40me</Size>
+    <Size>38me,47f</Size>
     <Group><Variable name="Group"/></Group>
     <Hotcue><Variable name="Pad"/></Hotcue>
     <NumberStates>3</NumberStates>

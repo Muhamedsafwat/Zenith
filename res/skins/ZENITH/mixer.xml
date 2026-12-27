@@ -49,13 +49,20 @@
                 <SetVariable name="CaptionWidth">72</SetVariable>
               </Template>
               <WidgetGroup><Size>0min,0me</Size></WidgetGroup>
-              <Template src="skins:ZENITH/button.xml">
-                <SetVariable name="ObjectName">OutlineButton</SetVariable>
-                <SetVariable name="Size">62f,28f</SetVariable>
-                <SetVariable name="Key">[ZenithJog],shift</SetVariable>
-                <SetVariable name="Label">SHIFT</SetVariable>
-                <SetVariable name="Tip">Hold and turn a wheel to scratch (SHIFT)</SetVariable>
-              </Template>
+              <!-- A click latches SHIFT. On the controller it is held. -->
+              <PushButton>
+                <Tooltip>Click to keep SHIFT on, click again to turn it off. While it is on, turn a wheel to scratch (SHIFT)</Tooltip>
+                <ObjectName>OutlineButton</ObjectName>
+                <Size>62f,28f</Size>
+                <LeftClickIsToggle>true</LeftClickIsToggle>
+                <NumberStates>2</NumberStates>
+                <State><Number>0</Number><Text>SHIFT</Text></State>
+                <State><Number>1</Number><Text>SHIFT</Text></State>
+                <Connection>
+                  <ConfigKey>[ZenithJog],shift</ConfigKey>
+                  <ButtonState>LeftButton</ButtonState>
+                </Connection>
+              </PushButton>
               <WidgetGroup><Size>0min,0me</Size></WidgetGroup>
             </Children>
           </WidgetGroup>

@@ -3,11 +3,11 @@
   <WidgetGroup>
     <ObjectName>JogColumn</ObjectName>
     <Layout>vertical</Layout>
-    <Size>232f,me</Size>
+    <Size>190f,me</Size>
     <Children>
       <Spinny>
-        <Tooltip>Jog wheel. Hold SHIFT and turn the wheel to scratch.</Tooltip>
-        <Size>232f,232f</Size>
+        <Tooltip>Jog wheel. Turn SHIFT on and turn the wheel to scratch.</Tooltip>
+        <Size>190f,190f</Size>
         <Group><Variable name="Group"/></Group>
         <PathBackground scalemode="STRETCH">skins:ZENITH/img/jog_bg.svg</PathBackground>
         <PathForeground scalemode="STRETCH">skins:ZENITH/img/jog_pointer.svg</PathForeground>
@@ -22,21 +22,21 @@
         <Children>
           <Template src="skins:ZENITH/button.xml">
             <SetVariable name="ObjectName">OutlineButton</SetVariable>
-            <SetVariable name="Size">73f,24f</SetVariable>
+            <SetVariable name="Size">59f,24f</SetVariable>
             <SetVariable name="Key"><Variable name="Group"/>,loop_in</SetVariable>
             <SetVariable name="Label">IN</SetVariable>
             <SetVariable name="Tip">Set the loop start (LOOP IN)</SetVariable>
           </Template>
           <Template src="skins:ZENITH/button.xml">
             <SetVariable name="ObjectName">OutlineButton</SetVariable>
-            <SetVariable name="Size">73f,24f</SetVariable>
+            <SetVariable name="Size">59f,24f</SetVariable>
             <SetVariable name="Key"><Variable name="Group"/>,loop_out</SetVariable>
             <SetVariable name="Label">OUT</SetVariable>
             <SetVariable name="Tip">Set the loop end (LOOP OUT)</SetVariable>
           </Template>
           <Template src="skins:ZENITH/button_display.xml">
             <SetVariable name="ObjectName">OutlineButton</SetVariable>
-            <SetVariable name="Size">73f,24f</SetVariable>
+            <SetVariable name="Size">59f,24f</SetVariable>
             <SetVariable name="Key"><Variable name="Group"/>,reloop_toggle</SetVariable>
             <SetVariable name="KeyDisplay"><Variable name="Group"/>,loop_enabled</SetVariable>
             <SetVariable name="Label">LOOP</SetVariable>

@@ -151,6 +151,10 @@ void WPushButton::setup(const QDomNode& node, const SkinContext& context) {
             if (p) {
                 m_leftButtonMode = p->getButtonMode();
             }
+            // Lets a click latch a control that is momentary for controllers
+            if (context.selectBool(node, "LeftClickIsToggle", false)) {
+                m_leftButtonMode = mixxx::control::ButtonMode::Toggle;
+            }
         }
         if (leftConnection->getEmitOption() &
                 ControlParameterWidgetConnection::EMIT_DEFAULT) {
