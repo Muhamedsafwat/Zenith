@@ -1,86 +1,126 @@
-# Mixxx
+<p align="center"><img src="res/images/zenith_logo.svg" alt="ZENITH" width="320"></p>
 
-[![GitHub latest tag](https://img.shields.io/github/tag/mixxxdj/mixxx.svg)](https://mixxx.org/download)
-[![Packaging status](https://repology.org/badge/tiny-repos/mixxx.svg)](https://repology.org/metapackage/mixxx/versions)
-[![Build status](https://github.com/mixxxdj/mixxx/actions/workflows/build.yml/badge.svg)](https://github.com/mixxxdj/mixxx/actions/workflows/build.yml)
-[![Coverage status](https://coveralls.io/repos/github/mixxxdj/mixxx/badge.svg)](https://coveralls.io/github/mixxxdj/mixxx)
-[![Zulip chat](https://img.shields.io/badge/zulip-join_chat-brightgreen.svg)](https://mixxx.zulipchat.com)
-[![Donate](https://img.shields.io/opencollective/all/mixxx?label=Donate)](https://mixxx.org/donate)
+# ZENITH DJ
 
-[Mixxx] is Free DJ software that gives you everything you need to perform live
-DJ mixes. Mixxx works on GNU/Linux, Windows, and macOS.
+ZENITH DJ is DJ software for the ZENITH two-deck controller. Its jog wheels are
+two ordinary computer mice: the app reads each mouse separately and uses it to
+nudge and scratch its own deck, with no MIDI bridge in between.
 
-## Quick Start
+It is based on [Mixxx] 2.7 (alpha) and keeps Mixxx's audio engine, library,
+effects and controller support. ZENITH DJ is an independent project and is not
+affiliated with or endorsed by the Mixxx project.
 
-To get started with Mixxx:
+## What it adds to Mixxx
 
-1. For live use, [download the latest stable version][download-stable].
-2. For experimentation and testing, [download a development release][download-testing].
-3. To live on the bleeding edge, clone the repo: `git clone https://github.com/mixxxdj/mixxx.git`
+- **Mouse jog wheels:** one mouse per deck, with its own calibration,
+  sensitivity, response curve and direction.
+- **The ZENITH skin:** two decks and a mixer, laid out to match the controller.
+- **One control per knob and button:** SHIFT, BEAT and the pad modes have their
+  own controls, so hardware can be mapped to them directly.
 
-## Bug tracker
+## Status
 
-The Mixxx team uses [Github Issues][issues] to manage Mixxx development.
+| Part                                   | State                                                    |
+| -------------------------------------- | -------------------------------------------------------- |
+| macOS (Apple Silicon)                  | Main platform. Builds and runs.                          |
+| Mouse jog wheels                       | Working on macOS.                                        |
+| Windows                                | Mouse code is written but has never been run on Windows. |
+| Linux                                  | No mouse jog wheel support.                              |
+| ZENITH controller (ESP32-S3, USB MIDI) | Planned. The hardware is still being built.              |
+| Stems                                  | Not in the ZENITH skin yet.                              |
 
-Have a bug or feature request? [File a bug on Github][fileabug].
+## Setting up the jog wheels
 
-Want to get involved in Mixxx development? Assign yourself a bug from the [easy
-bug list][easybugs] and get started!
+1. Connect both mice and open ZENITH DJ.
+2. Allow it under **System Settings > Privacy & Security > Input Monitoring**,
+   then restart the app. macOS may ask again after every new build. If the wheels
+   stop responding, remove the old entry from the list and add the app again.
+3. Open **Preferences > Mouse Jog Wheels** and assign a mouse to each deck.
+4. Calibrate each wheel: press **Start**, turn it by the chosen angle, press
+   **Finish**.
 
-## Building Mixxx
+Turning a wheel nudges the track. **Hold SHIFT and turn a wheel to scratch.**
+Only the deck you turn is affected. Without the controller, hold the on-screen
+SHIFT button with a trackpad or a third mouse.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for build instructions, code style
-guidelines, and how to open a pull request.
+## Controls
 
-## Documentation
+These are the controls to use when mapping hardware. `N` is the deck number, 1 or 2.
 
-For help using Mixxx, there are a variety of options:
+| Control             | Function                                            | Mixxx control                                                |
+| ------------------- | --------------------------------------------------- | ------------------------------------------------------------ |
+| PLAY, CUE           | Play/pause, cue                                     | `[ChannelN],play`, `cue_default`                             |
+| TEMPO               | Playback speed                                      | `[ChannelN],rate`                                            |
+| LOOP IN, OUT, ON    | Set a loop, turn it on or off                       | `[ChannelN],loop_in`, `loop_out`, `reloop_toggle`            |
+| HOT CUES, LOOP      | Choose what the pads do                             | `[ZenithPads],left_hotcues`, `left_loops` (deck 2: `right_`) |
+| Pads, HOT CUES mode | Set or play hot cues 1-8                            | `[ChannelN],hotcue_X_activate`                               |
+| Pads, LOOP mode     | Loop 1/4 to 32 beats                                | `[ChannelN],beatloop_X_toggle`                               |
+| LOAD                | Load the selected track                             | `[ChannelN],LoadSelectedTrack`                               |
+| HI, MID, LOW        | Equalizer                                           | `[EqualizerRack1_[ChannelN]_Effect1],parameter3`, `2`, `1`   |
+| FILTER              | Filter                                              | `[QuickEffectRack1_[ChannelN]],super1`                       |
+| VOLUME              | Channel volume                                      | `[ChannelN],volume`                                          |
+| Headphone button    | Listen in the headphones                            | `[ChannelN],pfl`                                             |
+| FX ON               | Effect on or off                                    | `[EffectRack1_EffectUnitN_Effect1],enabled`                  |
+| DEPTH               | Effect dry/wet mix                                  | `[EffectRack1_EffectUnitN],mix`                              |
+| BEAT                | Effect timing, or its main knob if it has no timing | `[EffectRack1_EffectUnitN_Effect1],beat`                     |
+| SELECT              | Choose the effect                                   | `[EffectRack1_EffectUnitN_Effect1],effect_selector`          |
+| BROWSE              | Scroll the library                                  | `[Library],MoveVertical`                                     |
+| HEADPHONE           | Cue/master mix in the headphones                    | `[Master],headMix`                                           |
+| Crossfader          | Fade between the decks                              | `[Master],crossfader`                                        |
+| SHIFT               | Hold to scratch; pads delete hot cues               | `[ZenithJog],shift`                                          |
 
-- [Mixxx manual][manual]
-- [Mixxx wiki][wiki]
-- [Hardware Compatibility]
-- [Creating Skins]
+SHIFT + PLAY will turn on sync once the controller mapping exists. Until then,
+use the SYNC button on screen.
 
-## Translation
+## Building on macOS
 
-Help to spread Mixxx with translations into more languages, as well as to update and ensure the accuracy of existing translations.
+You need Xcode's command line tools, CMake and Ninja (`brew install cmake ninja`),
+and several gigabytes of free disk space. The first configure downloads Mixxx's
+prebuilt libraries into `buildenv/`, about 1.3 GB (3.2 GB unpacked).
 
-- [Help translate content]
-- [Mixxx i18n wiki]
-- [Mixxx localization forum]
-- [Mixxx glossary]
+Run this from the root of the repository:
 
-## Community
+```sh
+export BUILDENV_RELEASE=TRUE
+source tools/macos_buildenv.sh setup
+cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACOS_BUNDLE=ON \
+  -DCMAKE_TOOLCHAIN_FILE="$MIXXX_VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+cmake --build build --target mixxx
+codesign --force --deep -s - "build/ZENITH DJ.app"
+open "build/ZENITH DJ.app"
+```
 
-Mixxx is a vibrant community of hackers, DJs and artists. To keep track of
-development and community news:
+Keep the app inside `build/`. It loads its skins and other resources from `res/`
+in this repository and is not yet packaged to run elsewhere. This also means that
+changes to the skin only need a restart of the app.
 
-- Chat with us on [Zulip][zulip].
-- Follow us on [Mastodon], [Bluesky] and [Facebook].
-- Subscribe to the [Mixxx Blog][blog].
-- Post on the [Mixxx forums][discourse].
+## Where things are
 
-## License
+| Path                                       | Contents                                                                                      |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `src/input/mouse/`                         | Mouse capture, calibration and jog processing                                                 |
+| `src/input/padmodecontrols.*`              | Pad mode controls                                                                             |
+| `src/preferences/dialog/dlgprefmousejog.*` | The Mouse Jog Wheels preferences page                                                         |
+| `src/test/mousejog_test.cpp`               | Tests for the above                                                                           |
+| `res/skins/ZENITH/`                        | The ZENITH skin                                                                               |
+| `docs/ZENITH_ARCHITECTURE.md`              | Technical design                                                                              |
+| `MouseMidiBridge/`                         | The earlier Windows app that turned mice into MIDI for VirtualDJ. ZENITH DJ does not need it. |
 
-Mixxx is released under the GPLv2. See the LICENSE file for a full copy of the
-license.
+Everything else comes from Mixxx.
 
-[mixxx]: https://mixxx.org
-[download-stable]: https://mixxx.org/download/#stable
-[download-testing]: https://mixxx.org/download/#testing
-[issues]: https://github.com/mixxxdj/mixxx/issues
-[fileabug]: https://github.com/mixxxdj/mixxx/issues/new/choose
-[mastodon]: https://floss.social/@mixxx
-[Bluesky]: https://bsky.app/profile/mixxx.bsky.social
-[facebook]: https://www.facebook.com/pages/Mixxx-DJ-Software/21723485212
-[blog]: https://mixxx.org/news/
-[manual]: https://manual.mixxx.org/
-[wiki]: https://github.com/mixxxdj/mixxx/wiki
-[easybugs]: https://github.com/mixxxdj/mixxx/issues?q=is%3Aopen+is%3Aissue+label%3Aeasy
-[creating skins]: https://mixxx.org/wiki/doku.php/Creating-Skins
-[help translate content]: https://explore.transifex.com/mixxx-dj-software/
-[Mixxx i18n wiki]: https://github.com/mixxxdj/mixxx/wiki/Internationalization
-[Mixxx localization forum]: https://mixxx.discourse.group/c/translation/13
-[hardware compatibility]: https://manual.mixxx.org/2.3/en/hardware/manuals.html
-[zulip]: https://mixxx.zulipchat.com/
-[discourse]: https://mixxx.discourse.group/
+## Help
+
+The [Mixxx manual] covers everything ZENITH DJ shares with Mixxx, such as the
+library, effects, sound setup and recording. Please don't report ZENITH DJ
+problems to the Mixxx project. [CONTRIBUTING.md](CONTRIBUTING.md) is Mixxx's own
+guide and describes contributing to Mixxx, though its code style notes apply here too.
+
+## License and credits
+
+ZENITH DJ is built on the work of the [Mixxx Development Team][Mixxx] and its
+contributors. Like Mixxx, it is released under the GNU General Public License,
+version 2 or later. See [LICENSE](LICENSE) for the full text and the notes on
+bundled components. Mixxx is a registered trademark of Mixxx e.V.
+
+[Mixxx]: https://mixxx.org
+[Mixxx manual]: https://manual.mixxx.org/
