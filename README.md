@@ -18,6 +18,9 @@ affiliated with or endorsed by the Mixxx project.
 - **One control per knob and button:** SHIFT, BEAT and the pad modes have their
   own controls, so hardware can be mapped to them directly.
 
+It is made for the ZENITH controller only. Mixxx's other skins and its mappings
+for other controllers are not included.
+
 ## Status
 
 | Part                                   | State                                                    |
@@ -25,7 +28,6 @@ affiliated with or endorsed by the Mixxx project.
 | macOS (Apple Silicon)                  | Main platform. Builds and runs.                          |
 | Mouse jog wheels                       | Working on macOS.                                        |
 | Windows                                | Mouse code is written but has never been run on Windows. |
-| Linux                                  | No mouse jog wheel support.                              |
 | ZENITH controller (ESP32-S3, USB MIDI) | In progress                                              |
 | Stems                                  | Not in the ZENITH skin yet.                              |
 
@@ -72,40 +74,12 @@ These are the controls to use when mapping hardware. `N` is the deck number, 1 o
 SHIFT + PLAY will turn on sync once the controller mapping exists. Until then,
 use the SYNC button on screen.
 
-## Building on macOS
+## Repository
 
-You need Xcode's command line tools, CMake and Ninja (`brew install cmake ninja`),
-and several gigabytes of free disk space. The first configure downloads Mixxx's
-prebuilt libraries into `buildenv/`, about 1.3 GB (3.2 GB unpacked).
-
-Run this from the root of the repository:
-
-```sh
-export BUILDENV_RELEASE=TRUE
-source tools/macos_buildenv.sh setup
-cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DMACOS_BUNDLE=ON \
-  -DCMAKE_TOOLCHAIN_FILE="$MIXXX_VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
-cmake --build build --target mixxx
-codesign --force --deep -s - "build/ZENITH DJ.app"
-open "build/ZENITH DJ.app"
-```
-
-Keep the app inside `build/`. It loads its skins and other resources from `res/`
-in this repository and is not yet packaged to run elsewhere. This also means that
-changes to the skin only need a restart of the app.
-
-## Where things are
-
-| Path                                       | Contents                                      |
-| ------------------------------------------ | --------------------------------------------- |
-| `src/input/mouse/`                         | Mouse capture, calibration and jog processing |
-| `src/input/padmodecontrols.*`              | Pad mode controls                             |
-| `src/preferences/dialog/dlgprefmousejog.*` | The Mouse Jog Wheels preferences page         |
-| `src/test/mousejog_test.cpp`               | Tests for the above                           |
-| `res/skins/ZENITH/`                        | The ZENITH skin                               |
-| `docs/ZENITH_ARCHITECTURE.md`              | Technical design                              |
-
-Everything else comes from Mixxx.
+| Path        | Contents                                                                            |
+| ----------- | ----------------------------------------------------------------------------------- |
+| `software/` | The ZENITH DJ app. See [software/README.md](software/README.md) for how to build it |
+| `docs/`     | [Technical design](docs/ZENITH_ARCHITECTURE.md) and [project plan](docs/PLAN.md)    |
 
 ## Help
 
@@ -117,7 +91,7 @@ problems to the Mixxx project.
 
 ZENITH DJ is built on the work of the [Mixxx Development Team][Mixxx] and its
 contributors. Like Mixxx, it is released under the GNU General Public License,
-version 2 or later. See [LICENSE](LICENSE) for the full text and the notes on
+version 2 or later. See [software/LICENSE](software/LICENSE) for the full text and the notes on
 bundled components. Mixxx is a registered trademark of Mixxx e.V.
 
 [Mixxx]: https://mixxx.org

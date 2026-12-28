@@ -1,0 +1,141 @@
+#include <gtest/gtest.h>
+
+#include <QColor>
+#include <QDir>
+#include <QFileInfo>
+#include <QMetaProperty>
+#include <QMetaType>
+#include <QQmlComponent>
+#include <QQmlEngine>
+#include <QString>
+#include <QUrl>
+#include <QVariant>
+#include <memory>
+
+#include "qml/qmlconfigproxy.h"
+#include "test/mixxxtest.h"
+
+namespace {
+
+class ThemeQmlTest : public MixxxTest {
+  protected:
+    QObject* loadTheme() {
+        mixxx::qml::QmlConfigProxy::registerUserSettings(config());
+        m_engine.addImportPath(QStringLiteral(RESOURCE_FOLDER "/qml"));
+
+        QQmlComponent component(&m_engine);
+        component.setData(R"(
+import QtQuick 2.12
+import "Theme"
+
+QtObject {
+    readonly property var theme: Theme
+}
+)",
+                QUrl::fromLocalFile(QStringLiteral(RESOURCE_FOLDER "/qml/themeqml_test.qml")));
+
+        std::unique_ptr<QObject> pRoot(component.create());
+        EXPECT_FALSE(component.isError()) << qPrintable(component.errorString());
+        EXPECT_TRUE(pRoot) << qPrintable(component.errorString());
+        if (!pRoot) {
+            return nullptr;
+        }
+
+        QObject* pTheme = pRoot->property("theme").value<QObject*>();
+        EXPECT_TRUE(pTheme);
+        if (!pTheme) {
+            return nullptr;
+        }
+
+        m_pThemeRoot = std::move(pRoot);
+        return pTheme;
+    }
+
+    QQmlEngine m_engine;
+
+  private:
+    std::unique_ptr<QObject> m_pThemeRoot;
+};
+
+} // namespace
+
+TEST_F(ThemeQmlTest, ColorPropertiesAreValid) {
+    const QObject* pTheme = loadTheme();
+    ASSERT_TRUE(pTheme);
+
+    const QMetaObject* pMetaObject = pTheme->metaObject();
+    for (int i = pMetaObject->propertyOffset(); i < pMetaObject->propertyCount(); ++i) {
+        const QMetaProperty property = pMetaObject->property(i);
+        if (property.userType() != QMetaType::QColor) {
+            continue;
+        }
+
+        SCOPED_TRACE(property.name());
+        const QVariant value = property.read(pTheme);
+        ASSERT_TRUE(value.isValid());
+
+        const QColor color = value.value<QColor>();
+        EXPECT_TRUE(color.isValid());
+    }
+}
+
+TEST_F(ThemeQmlTest, ImagePropertiesReferenceExistingSvgs) {
+    const QObject* pTheme = loadTheme();
+    ASSERT_TRUE(pTheme);
+
+    const QDir qmlResourceDir(QStringLiteral(RESOURCE_FOLDER "/qml"));
+    const QMetaObject* pMetaObject = pTheme->metaObject();
+    for (int i = pMetaObject->propertyOffset(); i < pMetaObject->propertyCount(); ++i) {
+        const QMetaProperty property = pMetaObject->property(i);
+        const QString propertyName = QString::fromLatin1(property.name());
+        if (!propertyName.startsWith(QStringLiteral("img"))) {
+            continue;
+        }
+
+        SCOPED_TRACE(property.name());
+
+        const QString imagePath = property.read(pTheme).toString();
+        ASSERT_FALSE(imagePath.isEmpty());
+
+        const QFileInfo imageFileInfo(qmlResourceDir.filePath(imagePath));
+        EXPECT_QSTRING_EQ(QStringLiteral("svg"), imageFileInfo.suffix());
+        EXPECT_TRUE(imageFileInfo.exists())
+                << qPrintable(imageFileInfo.absoluteFilePath());
+    }
+}
+
+TEST_F(ThemeQmlTest, PlayerDropAreaParsesLibraryUriPayload) {
+    m_engine.addImportPath(QStringLiteral(RESOURCE_FOLDER "/qml"));
+    QQmlComponent component(&m_engine);
+    component.setData(R"(
+import QtQuick 2.12
+import Mixxx 1.0 as Mixxx
+
+Item {
+    Mixxx.PlayerDropArea {
+        id: dropArea
+        group: "[Channel1]"
+        player: null
+    }
+
+    function parseUri() {
+        return dropArea.firstDroppedUrl({
+            formats: ["text/uri-list"],
+            getDataAsString: function(format) { return "file:///tmp/Late%20Night.wav\n"; },
+            hasUrls: false,
+            urls: []
+        });
+    }
+}
+)",
+            QUrl::fromLocalFile(QStringLiteral(
+                    RESOURCE_FOLDER "/qml/playerdroparea_test.qml")));
+    std::unique_ptr<QObject> object(component.create());
+    ASSERT_FALSE(component.isError()) << qPrintable(component.errorString());
+    ASSERT_TRUE(object);
+
+    QVariant parsedUrl;
+    ASSERT_TRUE(QMetaObject::invokeMethod(
+            object.get(), "parseUri", Q_RETURN_ARG(QVariant, parsedUrl)));
+    EXPECT_EQ(QStringLiteral("/tmp/Late Night.wav"), parsedUrl.toUrl().toLocalFile());
+}
