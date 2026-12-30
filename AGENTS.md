@@ -1,7 +1,7 @@
 # AGENTS.md: ZENITH DJ
 
 Instructions for AI coding tools. See [README.md](README.md) for the overview,
-[software/README.md](software/README.md) for the build steps, and [docs/ZENITH_ARCHITECTURE.md](docs/ZENITH_ARCHITECTURE.md)
+[software/README.md](software/README.md) for the build steps, and [software/docs/ZENITH_ARCHITECTURE.md](software/docs/ZENITH_ARCHITECTURE.md)
 for the design.
 
 ## Rules
@@ -20,7 +20,8 @@ for the design.
 ## Layout
 
 - `software/`: the app. Run build and test commands from here.
-- `docs/`: design documents for the whole project.
+- `Layout design/`: the controller's design and the faceplate cutting file.
+- `docs/`: the project plan and shared images.
 
 ## Architecture
 

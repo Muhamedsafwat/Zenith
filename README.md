@@ -1,98 +1,44 @@
 # ZENITH DJ
 
-ZENITH DJ is DJ software for the ZENITH two-deck controller. Its jog wheels are
-two ordinary computer mice: the app reads each mouse separately and uses it to
-nudge and scratch its own deck, with no MIDI bridge in between. and the controller itself is built on ESP32-S3.
+**Overview** | [Software](software/README.md) | [Layout design](Layout%20design/README.md)
 
-It is based on [Mixxx] 2.7 (alpha) and keeps Mixxx's audio engine, library,
-effects and controller support. ZENITH DJ is an independent project and is not
-affiliated with or endorsed by the Mixxx project.
+ZENITH DJ is a two-deck DJ controller with its own DJ software. The controller is
+built on an ESP32-S3.
 
-<p align="center"><img src="docs/images/layout.png" alt="The ZENITH DJ window: two decks with jog wheels and pads, a mixer between them and the track library below" width="900"></p>
+<p align="center"><img src="Layout%20design/Hi%20Fi%20design.png" alt="The controller: two jog wheels, eight pads per deck, and a mixer in the middle" width="800"></p>
+<p align="center"><img src="docs/images/layout.png" alt="The ZENITH DJ app: two decks, a mixer and the track library" width="800"></p>
 
-## What it adds to Mixxx
+## The project
 
-- **Mouse jog wheels:** one mouse per deck, with its own calibration,
-  sensitivity, response curve and direction.
-- **The ZENITH skin:** two decks and a mixer, laid out to match the controller.
-- **One control per knob and button:** SHIFT, BEAT and the pad modes have their
-  own controls, so hardware can be mapped to them directly.
+| Part            | What it is                                          | State                                   |
+| --------------- | --------------------------------------------------- | --------------------------------------- |
+| [Software]      | The DJ app, based on [Mixxx]                        | Runs on macOS and windows               |
+| [Layout design] | The look of the controller and the faceplate to cut | Designed, 480 x 286 mm                  |
+| Firmware        | ESP32-S3 code that sends the controls over USB MIDI | Planned                                 |
+| Electronics     | Schematics and wiring                               | In progress, not in this repository yet |
 
-It is made for the ZENITH controller only. Mixxx's other skins and its mappings
-for other controllers are not included.
+## How it fits together
 
-## Status
+- **Jog wheels:** each mouse plugs into the computer, and the app gives it to one deck.
+- **Buttons, knobs and faders:** the ESP32-S3 will send them to the app as USB MIDI.
+- **One control, one function:** every control on the faceplate has one matching
+  control in the app. The [list of controls](software/README.md#controls) shows
+  which is which.
 
-| Part                                   | State                                                    |
-| -------------------------------------- | -------------------------------------------------------- |
-| macOS (Apple Silicon)                  | Main platform. Builds and runs.                          |
-| Mouse jog wheels                       | Working on macOS.                                        |
-| Windows                                | Mouse code is written but has never been run on Windows. |
-| ZENITH controller (ESP32-S3, USB MIDI) | In progress                                              |
-| Stems                                  | Not in the ZENITH skin yet.                              |
+## Where to start
 
-## Setting up the jog wheels
-
-1. Connect both mice and open ZENITH DJ.
-2. Allow it under **System Settings > Privacy & Security > Input Monitoring**,
-   then restart the app. macOS may ask again after every new build. If the wheels
-   stop responding, remove the old entry from the list and add the app again.
-3. Open **Preferences > Mouse Jog Wheels** and assign a mouse to each deck.
-4. Calibrate each wheel: press **Start**, turn it by the chosen angle, press
-   **Finish**.
-
-Turning a wheel nudges the track. **Hold SHIFT and turn a wheel to scratch.**
-Only the deck you turn is affected. Without the controller, click the on-screen
-SHIFT button to keep SHIFT on, and click it again to turn it off.
-
-## Controls
-
-These are the controls to use when mapping hardware. `N` is the deck number, 1 or 2.
-
-| Control             | Function                                            | Mixxx control                                                |
-| ------------------- | --------------------------------------------------- | ------------------------------------------------------------ |
-| PLAY, CUE           | Play/pause, cue                                     | `[ChannelN],play`, `cue_default`                             |
-| TEMPO               | Playback speed                                      | `[ChannelN],rate`                                            |
-| LOOP IN, OUT, ON    | Set a loop, turn it on or off                       | `[ChannelN],loop_in`, `loop_out`, `reloop_toggle`            |
-| HOT CUES, LOOP      | Choose what the pads do                             | `[ZenithPads],left_hotcues`, `left_loops` (deck 2: `right_`) |
-| Pads, HOT CUES mode | Set or play hot cues 1-8                            | `[ChannelN],hotcue_X_activate`                               |
-| Pads, LOOP mode     | Loop 1/16 to 8 beats                                | `[ChannelN],beatloop_X_toggle`                               |
-| LOAD                | Load the selected track                             | `[ChannelN],LoadSelectedTrack`                               |
-| HI, MID, LOW        | Equalizer                                           | `[EqualizerRack1_[ChannelN]_Effect1],parameter3`, `2`, `1`   |
-| FILTER              | Filter                                              | `[QuickEffectRack1_[ChannelN]],super1`                       |
-| VOLUME              | Channel volume                                      | `[ChannelN],volume`                                          |
-| Headphone button    | Listen in the headphones                            | `[ChannelN],pfl`                                             |
-| FX ON               | Effect on or off                                    | `[EffectRack1_EffectUnitN_Effect1],enabled`                  |
-| DEPTH               | Effect dry/wet mix                                  | `[EffectRack1_EffectUnitN],mix`                              |
-| BEAT                | Effect timing, or its main knob if it has no timing | `[EffectRack1_EffectUnitN_Effect1],beat`                     |
-| SELECT              | Choose the effect                                   | `[EffectRack1_EffectUnitN_Effect1],effect_selector`          |
-| BROWSE              | Scroll the library                                  | `[Library],MoveVertical`                                     |
-| HEADPHONE           | Cue/master mix in the headphones                    | `[Master],headMix`                                           |
-| Crossfader          | Fade between the decks                              | `[Master],crossfader`                                        |
-| SHIFT               | Hold to scratch; pads delete hot cues               | `[ZenithJog],shift`                                          |
-
-SHIFT + PLAY will turn on sync once the controller mapping exists. Until then,
-use the SYNC button on screen.
-
-## Repository
-
-| Path        | Contents                                                                            |
-| ----------- | ----------------------------------------------------------------------------------- |
-| `software/` | The ZENITH DJ app. See [software/README.md](software/README.md) for how to build it |
-| `docs/`     | [Technical design](docs/ZENITH_ARCHITECTURE.md) and [project plan](docs/PLAN.md)    |
-
-## Help
-
-The [Mixxx manual] covers everything ZENITH DJ shares with Mixxx, such as the
-library, effects, sound setup and recording. Please don't report ZENITH DJ
-problems to the Mixxx project.
+- To run the app, [build it](software/README.md#building-on-macos) and
+  [set up the jog wheels](software/README.md#setting-up-the-jog-wheels).
+- To make the faceplate, see [Layout design].
+- The original [project plan](docs/PLAN.md) covers the software.
 
 ## License and credits
 
-ZENITH DJ is built on the work of the [Mixxx Development Team][Mixxx] and its
-contributors. Like Mixxx, it is released under the GNU General Public License,
-version 2 or later. See [software/LICENSE](software/LICENSE) for the full text and the notes on
-bundled components. Mixxx is a registered trademark of Mixxx e.V.
+The software is built on [Mixxx] and released under the GNU General Public
+License, version 2 or later. See [software/LICENSE](software/LICENSE). ZENITH DJ is
+an independent project and is not affiliated with or endorsed by the Mixxx
+project. Mixxx is a registered trademark of Mixxx e.V.
 
+[Software]: software/README.md
+[Layout design]: Layout%20design/README.md
 [Mixxx]: https://mixxx.org
-[Mixxx manual]: https://manual.mixxx.org/
