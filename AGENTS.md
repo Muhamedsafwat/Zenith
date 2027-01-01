@@ -20,7 +20,8 @@ for the design.
 ## Layout
 
 - `software/`: the app. Run build and test commands from here.
-- `Layout design/`: the controller's design and the faceplate cutting file.
+- `Layout design/`: the controller's design, the 3D-printed buttons and the
+  faceplate cutting file.
 - `docs/`: the project plan and shared images.
 
 ## Architecture
